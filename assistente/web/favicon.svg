@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Assistente">
+  <rect width="64" height="64" rx="14" fill="#12433f"/>
+  <path d="M20 24h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H32l-8 6v-6h-4a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z" fill="#f4f1ea"/>
+  <circle cx="27" cy="34" r="2.5" fill="#12433f"/>
+  <circle cx="37" cy="34" r="2.5" fill="#12433f"/>
+</svg>

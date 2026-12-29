@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistente de TI e carreira</title>
+  <meta name="description" content="Chat sobre suporte, infraestrutura e carreira em TI, com respostas que citam a fonte.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="cabecalho">
+      <div class="cabecalho__texto">
+        <p class="etiqueta">projeto de portfólio</p>
+        <h1>Assistente de TI e carreira</h1>
+        <p class="subtitulo">
+          Suporte, infraestrutura, certificação e busca de vaga. Responde a partir de uma base
+          curada em português e mostra de onde veio cada informação.
+        </p>
+      </div>
+      <div class="estado" id="estado" title="modo de resposta">
+        <span class="estado__ponto" aria-hidden="true"></span>
+        <span id="estado-texto">verificando…</span>
+      </div>
+    </header>
+
+    <section class="sugestoes" id="sugestoes" aria-label="perguntas para começar">
+      <button type="button" class="sugestao">Como sair do N1 para o N2?</button>
+      <button type="button" class="sugestao">Quanto ganha um analista de suporte pleno em São Paulo?</button>
+      <button type="button" class="sugestao">Vale tirar ITIL 4 Foundation?</button>
+      <button type="button" class="sugestao">Como investigar uma integração com timeout?</button>
+    </section>
+
+    <section class="conversa" id="conversa" aria-live="polite" aria-label="conversa">
+      <div class="mensagem mensagem--assistente">
+        <div class="mensagem__corpo">
+          <p>Pergunte sobre suporte, infraestrutura, certificação, currículo ou salário.</p>
+          <p class="dica">A resposta vem com a fonte. Quando a base não cobre o assunto, o assistente diz que não sabe.</p>
+        </div>
+      </div>
+    </section>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <label class="oculto" for="pergunta">Sua pergunta</label>
+      <textarea id="pergunta" name="pergunta" rows="1" maxlength="2000"
+        placeholder="Escreva sua pergunta…" required></textarea>
+      <button type="submit" id="enviar" class="botao-enviar">Enviar</button>
+    </form>
+
+    <footer class="rodape">
+      <span id="resumo-base">base local</span>
+      <span class="rodape__separador">·</span>
+      <button type="button" id="limpar" class="link">limpar conversa</button>
+      <span class="rodape__separador">·</span>
+      <a class="link" href="https://github.com/Asoares10" target="_blank" rel="noopener">GitHub</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

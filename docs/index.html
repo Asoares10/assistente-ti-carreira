@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistente de TI e carreira: demo</title>
+  <meta name="description" content="Demo estática do assistente de TI e carreira: responde pela base curada, sem servidor e sem chave de API.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312433f'/%3E%3Cpath d='M20 24h24a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H32l-8 6v-6h-4a4 4 0 0 1-4-4V28a4 4 0 0 1 4-4z' fill='%23f4f1ea'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --fundo: #f6f4ef;
+  --superficie: #fffdf9;
+  --superficie-alt: #efece4;
+  --texto: #1c2321;
+  --texto-fraco: #5d6b66;
+  --borda: #ddd8cc;
+  --acento: #12433f;
+  --acento-claro: #d8e8e3;
+  --alerta: #8a5a1a;
+  --raio: 14px;
+  --sombra: 0 1px 2px rgba(28, 35, 33, 0.06), 0 8px 24px rgba(28, 35, 33, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #14181a;
+    --superficie: #1b2124;
+    --superficie-alt: #232b2e;
+    --texto: #e9ece8;
+    --texto-fraco: #9aa8a3;
+    --borda: #2e383b;
+    --acento: #7fd1bd;
+    --acento-claro: #223330;
+    --alerta: #e0b273;
+    --sombra: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pagina {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 100vh;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.etiqueta {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--texto-fraco);
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.subtitulo {
+  margin: 8px 0 0;
+  color: var(--texto-fraco);
+  font-size: 14.5px;
+  max-width: 52ch;
+}
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 6px 11px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--superficie);
+  font-size: 12px;
+  color: var(--texto-fraco);
+  white-space: nowrap;
+}
+
+.estado__ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--texto-fraco);
+}
+
+.estado--ia .estado__ponto { background: #2f9e6f; }
+.estado--local .estado__ponto { background: #c08a2e; }
+
+.faixa {
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--superficie-alt);
+  color: var(--texto-fraco);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sugestoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sugestao {
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.sugestao:hover { background: var(--acento-claro); border-color: var(--acento); }
+
+.conversa {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.mensagem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.mensagem__corpo {
+  padding: 14px 16px;
+  border-radius: var(--raio);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  box-shadow: var(--sombra);
+  overflow-wrap: anywhere;
+}
+
+.mensagem--usuario { align-items: flex-end; }
+.mensagem--usuario .mensagem__corpo {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #fffdf9;
+  max-width: 85%;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mensagem--usuario .mensagem__corpo { color: #10181a; }
+}
+
+.mensagem__corpo > *:first-child { margin-top: 0; }
+.mensagem__corpo > *:last-child { margin-bottom: 0; }
+.mensagem__corpo p { margin: 0 0 10px; }
+.mensagem__corpo ul, .mensagem__corpo ol { margin: 0 0 10px; padding-left: 20px; }
+.mensagem__corpo li { margin: 4px 0; }
+.mensagem__corpo strong { font-weight: 650; }
+.mensagem__corpo code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  background: var(--superficie-alt);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+.mensagem__corpo a { color: var(--acento); }
+
+.dica {
+  font-size: 13.5px;
+  color: var(--texto-fraco);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--texto-fraco);
+}
+
+.meta__modo {
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.fontes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  padding-left: 2px;
+}
+
+.fontes a { color: var(--texto-fraco); text-decoration: underline; text-underline-offset: 2px; }
+.fontes a:hover { color: var(--acento); }
+
+.aviso {
+  font-size: 12.5px;
+  color: var(--alerta);
+  border-left: 2px solid var(--alerta);
+  padding-left: 8px;
+}
+
+.digitando {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.digitando span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--texto-fraco);
+  animation: pulso 1.1s infinite ease-in-out;
+}
+
+.digitando span:nth-child(2) { animation-delay: 0.15s; }
+.digitando span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes pulso {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+
+.composer {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  padding: 10px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+}
+
+.composer textarea {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  resize: none;
+  padding: 8px 6px;
+  max-height: 160px;
+  outline: none;
+}
+
+.botao-enviar {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 550;
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--acento);
+  background: var(--acento);
+  color: #fffdf9;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  .botao-enviar { color: #10181a; }
+}
+
+.botao-enviar:disabled { opacity: 0.5; cursor: progress; }
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--texto-fraco);
+  padding-top: 6px;
+  border-top: 1px solid var(--borda);
+}
+
+.rodape__separador { opacity: 0.5; }
+
+.link {
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--texto-fraco);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.link:hover { color: var(--acento); }
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .pagina { padding: 20px 14px 28px; }
+  .cabecalho { flex-direction: column; }
+  h1 { font-size: 22px; }
+}
+
+  </style>
+</head>
+<body>
+  <main class="pagina">
+    <header class="cabecalho">
+      <div class="cabecalho__texto">
+        <p class="etiqueta">demo estática · projeto de portfólio</p>
+        <h1>Assistente de TI e carreira</h1>
+        <p class="subtitulo">
+          Suporte, infraestrutura, certificação e busca de vaga. Responde a partir de uma base
+          curada em português e mostra de onde veio cada informação.
+        </p>
+      </div>
+      <div class="estado estado--local" title="sem servidor, sem chave de API">
+        <span class="estado__ponto" aria-hidden="true"></span>
+        <span>base local, sem IA</span>
+      </div>
+    </header>
+
+    <p class="faixa">
+      Esta página roda no navegador, sem servidor e sem chave de API: as respostas vêm direto da base
+      curada. Rodando o projeto localmente, o mesmo assistente responde com um modelo de linguagem em
+      cima da base.
+    </p>
+
+    <section class="sugestoes" id="sugestoes" aria-label="perguntas para começar">
+      <button type="button" class="sugestao">Como sair do N1 para o N2?</button>
+      <button type="button" class="sugestao">Quanto ganha um analista de suporte pleno em São Paulo?</button>
+      <button type="button" class="sugestao">Vale tirar ITIL 4 Foundation?</button>
+      <button type="button" class="sugestao">Como investigar uma integração com timeout?</button>
+    </section>
+
+    <section class="conversa" id="conversa" aria-live="polite" aria-label="conversa">
+      <div class="mensagem mensagem--assistente">
+        <div class="mensagem__corpo">
+          <p>Pergunte sobre suporte, infraestrutura, certificação, currículo ou salário.</p>
+          <p class="dica">A resposta vem com a fonte. Quando a base não cobre o assunto, o assistente diz que não sabe.</p>
+        </div>
+      </div>
+    </section>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <label class="oculto" for="pergunta">Sua pergunta</label>
+      <textarea id="pergunta" name="pergunta" rows="1" maxlength="2000"
+        placeholder="Escreva sua pergunta…" required></textarea>
+      <button type="submit" id="enviar" class="botao-enviar">Enviar</button>
+    </form>
+
+    <footer class="rodape">
+      <span>24 assuntos na base</span>
+      <span class="rodape__separador">·</span>
+      <button type="button" id="limpar" class="link">limpar conversa</button>
+      <span class="rodape__separador">·</span>
+      <a class="link" href="https://github.com/Asoares10">código no GitHub</a>
+    </footer>
+  </main>
+
+  <script id="base-conhecimento" type="application/json">[{"id": "trilha-suporte-n1-n3", "titulo": "De N1 a N3: o que muda em cada nível de suporte", "tema": ["carreira", "suporte", "sustentacao", "niveis", "promocao"], "resumo": "O que separa um nível do outro não é atender mais chamado, é resolver o que o nível anterior não resolve e deixar registrado o porquê.", "texto": "- **N1** atende o usuário, resolve o que tem procedimento pronto e escala o resto com informação: o que quebrou, desde quando, quem é afetado, o que já foi tentado.\n\n- **N2** investiga o sistema. Lê log, roda consulta, entende a integração, identifica se o problema é dado, configuração ou código e devolve com evidência.\n\n- **N3** mexe na causa. Corrige código ou configuração, trata o recorrente, escreve o procedimento que o N2 vai seguir na próxima vez e conversa com desenvolvimento, fornecedor e infraestrutura.\n\nO que faz a promoção acontecer, na prática:\n\n- Reduzir volume no nível de cima. Quem resolve o repetitivo sobe, quem só escala continua onde está.\n\n- Documentar. O procedimento que você escreveu é a prova de que você entendeu o problema, não só passou por ele.\n\n- Saber o impacto no negócio. Dizer 'o faturamento de ontem não fechou' vale mais que 'o job deu erro'.\n\n- Assumir incidente sozinho, com comunicação clara de status e prazo.\n\nUm caminho comum em sustentação: 1 a 2 anos no N1, 2 a 3 no N2, e do N3 para especialista, coordenação ou uma área vizinha (cloud, dados, DevOps). O prazo varia com a empresa e com o quanto você documenta.", "fontes": [{"titulo": "Robert Half, Guia Salarial 2027, tecnologia (níveis e faixas)", "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"}], "confirmar": ["Seu plano de carreira interno pode ter nomes e critérios diferentes dos de mercado. Vale perguntar ao gestor qual é o critério formal da empresa.", "O prazo de cada nível é referência, não regra. Empresa pequena costuma acelerar, empresa grande costuma ter etapa formal."], "area": "carreira"}, {"id": "curriculo-sustentacao", "titulo": "Currículo para suporte e sustentação: o que o recrutador procura", "tema": ["curriculo", "carreira", "vaga", "candidatura", "entrevista"], "resumo": "Uma página, tecnologia no topo e cada experiência com o que você resolveu, não com a lista de atividades do cargo.", "texto": "O recrutador de suporte procura três coisas: tecnologia que ele reconhece, ambiente parecido com o da vaga e sinal de que você aguenta produção.\n\nOrdem que funciona:\n\n1. Nome, cidade, telefone, e-mail, LinkedIn e GitHub. Nada de foto, CPF, estado civil ou endereço completo.\n\n2. Resumo de três linhas: tempo de área, tipo de sistema que você sustentou e stack principal.\n\n3. Competências em lista curta, separadas por grupo (banco, sistema operacional, agendamento, ITIL, linguagem). Só o que você aceitaria responder numa entrevista.\n\n4. Experiência com bullets de resultado. Modelo: verbo, o que fez, com que tecnologia, com que efeito.\n\nExemplo fraco: 'Responsável por monitoração de jobs.'\n\nExemplo forte: 'Sustentei 1.200 jobs diários em Control-M; reduzi falhas repetidas em 30% documentando a causa e ajustando a ordem de execução.'\n\n5. Formação e certificações no fim, com ano.\n\nAjustes que mudam a taxa de retorno: usar a palavra que está no anúncio (se a vaga diz 'sustentação', não escreva só 'suporte'), manter em PDF com nome legível, e mandar uma versão por tipo de vaga em vez de uma para tudo.\n\nNunca invente tecnologia. A primeira pergunta técnica derruba, e a vaga é pequena.", "fontes": [{"titulo": "Robert Half, Guia Salarial 2027, tecnologia (competências em demanda)", "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"}], "confirmar": ["Cada vaga tem palavra-chave própria. Leia o anúncio e repita os termos técnicos que você realmente domina."], "area": "carreira"}, {"id": "linkedin-recrutador", "titulo": "LinkedIn que aparece na busca do recrutador", "tema": ["linkedin", "carreira", "vaga", "candidatura", "marca"], "resumo": "Recrutador busca por cargo e tecnologia, não por adjetivo. O título e as competências precisam ter as palavras que ele digita.", "texto": "O que pesa na busca do recrutador:\n\n- **Título** com o cargo que você quer e a stack. Exemplo: 'Analista de Sistemas Sênior | Sustentação e Incidentes L3 | Oracle SQL, Linux, Control-M'. Adjetivo como 'apaixonado por tecnologia' não é buscado por ninguém.\n\n- **Seção Sobre** em primeira pessoa, três parágrafos curtos: o que você sustenta, um resultado concreto com número, e o que você quer agora.\n\n- **Competências** preenchidas com os nomes exatos (PL/SQL, Control-M, ITIL, Linux, Oracle Database). A ordem importa: as três primeiras aparecem no perfil.\n\n- **Experiência** com o mesmo bullet de resultado do currículo, não com a descrição do cargo copiada da intranet.\n\n- **Aberto a oportunidades** ligado, com os cargos e a cidade certos.\n\nRotina que funciona: 15 minutos por dia comentando em post de gente da área e uma mensagem por semana para recrutador que publicou vaga compatível. Perfil parado não aparece.\n\nCuidado com o excesso: perfil com 40 competências parece que não tem nenhuma. Dez bem escolhidas valem mais.", "fontes": [{"titulo": "Perfil público usado como referência de estrutura", "url": "https://www.linkedin.com/in/andersontsoares/"}], "confirmar": ["O que aparece na busca muda com o plano e com as configurações de privacidade. Confira o seu perfil aberto numa janela anônima."], "area": "carreira"}, {"id": "entrevista-comportamental", "titulo": "Perguntas comportamentais: o método STAR sem decorar resposta", "tema": ["entrevista", "carreira", "comportamental", "star"], "resumo": "Situação, tarefa, ação e resultado, em quatro frases. O que convence é o detalhe da sua ação, não a conclusão.", "texto": "Para preparar a entrevista, escolha quatro casos seus (um de conflito, um de erro, um de prazo apertado, um de coisa que aprendeu sozinho) e treine em voz alta, cronometrado.\n\nAs perguntas que mais aparecem: fale de um conflito com colega, de um erro que você cometeu, de um prazo que não deu, de algo que você aprendeu sozinho, por que está saindo da empresa atual.\n\nFormato STAR, curto:\n\n- **S**ituação: uma frase de contexto.\n\n- **T**arefa: o que era esperado de você.\n\n- **A**ção: o que **você** fez, em primeira pessoa. É a parte que decide.\n\n- **R**esultado: o que mudou, com número quando tiver.\n\nArmadilhas comuns:\n\n- Falar 'nós' o tempo todo e o entrevistador não descobrir o que você fez.\n\n- Escolher caso em que você foi herói solitário. Trabalho de suporte é time.\n\n- Falar mal de chefe ou colega. Mesmo com razão, soa risco.\n\n- Dizer que não tem defeito. Diga um real e o que você faz para contornar.\n\nSobre sair da empresa atual: fale do que você busca, não do que você foge. 'Quero trabalhar com cloud, e aqui não tem essa frente' funciona; 'meu gestor é ruim' não.\n\nLeve duas perguntas suas. Uma sobre o time e o plantão, outra sobre como o time mede sucesso. Quem pergunta mostra que pensou no trabalho.", "fontes": [], "confirmar": ["Cada empresa valoriza um comportamento diferente. Se o anúncio fala de autonomia, escolha caso de autonomia; se fala de time, caso de time."], "area": "carreira"}, {"id": "portfolio-para-recrutador", "titulo": "Projeto de portfólio que conta a seu favor", "tema": ["portfolio", "github", "carreira", "projeto", "candidatura"], "resumo": "Um projeto pequeno que roda em um comando e tem README que explica o problema vale mais que cinco repositórios pela metade.", "texto": "O recrutador técnico abre o repositório por 30 segundos. O que ele olha, nesta ordem: nome e descrição, README, se roda fácil, e se o código tem cara de coisa real.\n\nChecklist do que faz diferença:\n\n- **Problema claro na primeira linha do README.** 'Lê log de incidente e aponta a causa provável' diz mais que 'projeto em Python'.\n\n- **Roda em um comando**, sem instalar dez coisas. Se precisar de chave de API, o projeto tem que funcionar sem ela também.\n\n- **Exemplo de saída no README.** Quem não vai rodar, lê a saída e entende o valor.\n\n- **Testes.** Mesmo poucos. Mostram que você pensa em verificação, e isso é o trabalho de sustentação.\n\n- **Dados fictícios.** Nunca log, print ou base de cliente real.\n\n- **Limites declarados.** Dizer o que o projeto não faz é sinal de maturidade, não de fraqueza.\n\n- **Commits com mensagem que explica.** Não precisa ser obra de arte, precisa dar para ler.\n\nUm projeto bem acabado na área em que você quer trabalhar rende mais que dez tutoriais copiados. Se o seu trabalho é sustentação, um projeto sobre log, monitoração, automação ou atendimento conversa direto com a vaga.", "fontes": [{"titulo": "analisador-de-logs: exemplo de projeto com README orientado a problema", "url": "https://github.com/Asoares10/analisador-de-logs"}], "confirmar": ["Antes de publicar, abra o README numa aba anônima e veja se ele se explica sem você falar nada."], "area": "carreira"}, {"id": "primeira-vaga-ti", "titulo": "Primeira vaga em TI sem experiência", "tema": ["carreira", "junior", "primeira-vaga", "estagio", "suporte"], "resumo": "A porta de entrada mais realista é suporte e service desk, e o que abre a vaga é saber demonstrar método, não ter diploma de nome.", "texto": "Onde estão as vagas de entrada: service desk, suporte N1, field service, monitoração (NOC), operação de agendamento. São funções com procedimento, o que combina com quem ainda não tem repertório técnico amplo.\n\nO que dá para fazer antes de ser chamado:\n\n- Curso técnico ou tecnólogo em andamento já conta como formação em TI em muitas vagas.\n\n- Uma certificação de entrada, escolhida por peso na vaga que você quer. Para infraestrutura, fundamentos de Linux e de nuvem; para atendimento, ITIL 4 Foundation.\n\n- Um projeto pequeno publicado: script que organiza arquivo, planilha que vira relatório, análise de log. Serve para mostrar que você fez, não só assistiu.\n\n- Inglês de leitura técnica. Documentação é quase toda em inglês.\n\nComo compensar a falta de experiência na entrevista: contar o que você fez em laboratório e em projeto próprio com o mesmo método de incidente. E deixar claro que você sabe pedir ajuda na hora certa, que é o que a operação precisa de um júnior.\n\nFaixa de referência para júnior em São Paulo, no guia da Robert Half: 25º percentil R$ 3.550, mediana R$ 4.700, 75º R$ 6.000 para Analista de Suporte Júnior.", "fontes": [{"titulo": "Robert Half, salário de Analista de Suporte Júnior em São Paulo", "url": "https://www.roberthalf.com/br/pt/vagas-detalhes/analista-de-suporte-junior/sao-paulo"}], "confirmar": ["A faixa é média do guia, não promessa de oferta. Confira a vaga específica e a cidade.", "Requisito de formação muda por empresa. Leia o anúncio antes de assumir que precisa de faculdade concluída."], "area": "carreira"}, {"id": "faculdade-ou-certificacao", "titulo": "Faculdade ou certificação: o que abre vaga em TI", "tema": ["faculdade", "certificacao", "estudo", "carreira", "diploma", "formacao"], "resumo": "Faculdade abre porta em vaga que exige diploma e ajuda em concurso; certificação e projeto abrem a entrevista técnica. Na prática, você precisa das duas coisas em graus diferentes.", "texto": "Onde a faculdade pesa de verdade: vaga de banco, empresa pública, concurso, programa de estágio e trainee, e promoção para cargo de gestão. Muita vaga privada de suporte trocou 'superior completo' por 'superior cursando ou experiência equivalente'.\n\nOnde a certificação pesa: filtro de currículo em vaga que cita a tecnologia, e prova de base em entrevista técnica. Ela não substitui experiência, mas faz o recrutador parar no seu currículo.\n\nO que decide de verdade na entrevista: projeto que você fez e sabe explicar. É o que a faculdade e a certificação tentam prever.\n\nOrdem que costuma funcionar para quem está no suporte:\n\n1. Se você não tem diploma e a vaga que quer exige, comece um tecnólogo na área (mais curto que bacharelado) e não pare no meio.\n\n2. Em paralelo, uma certificação de entrada que apareça nos anúncios da vaga que você quer.\n\n3. Um projeto publicado por ano, pequeno e terminado.\n\n4. Curso livre para tapar buraco específico, não para substituir formação.\n\nSe o tempo é curto, priorize o que é exigido na vaga. Diploma que a vaga não pede pode esperar; requisito que a vaga pede não pode.", "fontes": [], "confirmar": ["Requisito de formação muda por empresa. Leia o anúncio: se diz 'superior completo', é filtro; se diz 'desejável', é desempate."], "area": "carreira"}, {"id": "salarios-suporte-sao-paulo", "titulo": "Quanto ganha quem trabalha com suporte e infraestrutura em São Paulo", "tema": ["salario", "mercado", "suporte", "infraestrutura", "carreira"], "resumo": "Referência de dezembro de 2026, guia da Robert Half para São Paulo, em valores mensais: júnior de suporte tem mediana de R$ 4.700, pleno R$ 6.800, sênior R$ 8.850.", "texto": "Faixas do Guia Salarial 2027 da Robert Half, páginas de cargo filtradas por São Paulo, consultadas em 28/12/2026. São valores mensais, do 25º ao 75º percentil:\n\n- **Analista de Suporte Júnior**: R$ 3.550 / R$ 4.700 / R$ 6.000\n\n- **Analista de Suporte Pleno**: R$ 5.150 / R$ 6.800 / R$ 8.700\n\n- **Analista de Suporte Sênior**: R$ 6.800 / R$ 8.850 / R$ 11.350\n\n- **Analista de Infraestrutura Júnior**: R$ 4.400 / R$ 5.750 / R$ 7.350\n\n- **Analista de Infraestrutura Pleno**: R$ 6.400 / R$ 8.350 / R$ 10.750\n\n- **Analista de Infraestrutura Sênior**: R$ 10.000 / R$ 13.000 / R$ 16.750\n\n- **Especialista de Cloud**: R$ 12.500 / R$ 15.600 / R$ 20.150\n\n- **Coordenador de Infraestrutura**: R$ 12.050 / R$ 15.600 / R$ 20.150\n\nComo ler isso: o 25º percentil é quem está começando na função, a mediana é quem já faz o trabalho sem supervisão, o 75º é quem tem qualificação diferenciada e está pronto para o próximo passo. A distância entre mediana de suporte sênior e especialista de cloud mostra onde o mercado paga mais na virada para infraestrutura e nuvem.\n\nO guia é média de mercado de quem a consultoria colocou. Vaga de banco e de telecom costuma pagar acima; consultoria de serviço costuma pagar abaixo com benefícios.", "fontes": [{"titulo": "Robert Half, Guia Salarial 2027, tecnologia", "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"}, {"titulo": "Robert Half, Analista de Suporte Pleno em São Paulo (tabela de cargos relacionados)", "url": "https://www.roberthalf.com/br/pt/vagas-detalhes/analista-de-suporte-pleno/sao-paulo"}, {"titulo": "Robert Half, Analista de Suporte Júnior em São Paulo", "url": "https://www.roberthalf.com/br/pt/vagas-detalhes/analista-de-suporte-junior/sao-paulo"}], "confirmar": ["O guia é referência, não oferta. Confira a faixa no anúncio da vaga e compare com Glassdoor antes de responder pretensão.", "Os valores mudam a cada edição do guia. Reconfira a data antes de usar o número numa negociação."], "area": "mercado"}, {"id": "negociar-salario", "titulo": "Como responder pretensão salarial e negociar", "tema": ["salario", "negociacao", "pretensao", "carreira", "entrevista"], "resumo": "Pesquise a faixa, dê um número com margem para cima, nunca invente o salário atual e negocie o pacote, não só o fixo.", "texto": "Antes da conversa, monte três números: o mínimo que você aceita, o que você considera justo e o que você pede. O pedido fica 10% a 15% acima do justo, para caber a contraproposta.\n\nOnde pesquisar: guia da Robert Half para o cargo e a cidade, Glassdoor, e, o mais confiável, anúncios que publicam faixa. Três fontes que concordam valem mais que uma que você gostou.\n\nQuando perguntarem 'qual sua pretensão':\n\n- Se você tem o número pesquisado, responda a faixa: 'para esse escopo, entre X e Y, e me interessa o pacote completo'.\n\n- Se não tem, devolva com pergunta: 'qual a faixa aprovada para a posição?'.\n\n- Nunca infle o salário atual. Em empresa grande a verificação é comum, e perder a oferta por isso não compensa.\n\nO que também é dinheiro: bônus, PLR, vale refeição e alimentação, plano de saúde com quem depende de você, home office, ajuda de custo, horário de plantão, folga compensatória, curso pago e certificação paga. Em suporte, o adicional de plantão e sobreaviso pode pesar mais que o fixo.\n\nSe a oferta vier abaixo: agradeça, diga o número que fecha e o que você traz. Se não houver espaço no fixo, peça por escrito revisão em seis meses ou certificação paga.", "fontes": [{"titulo": "Robert Half, Guia Salarial 2027, tecnologia", "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"}], "confirmar": ["Benefício e bônus variam por empresa. Peça a descrição do pacote por escrito antes de comparar duas ofertas.", "O valor do guia é média; oferta acima ou abaixo não é erro, é posição da empresa no mercado."], "area": "mercado"}, {"id": "clt-ou-pj", "titulo": "CLT ou PJ: como comparar de verdade", "tema": ["salario", "pj", "clt", "contrato", "mercado"], "resumo": "Para trocar CLT por PJ sem perder dinheiro, o valor mensal precisa cobrir o que a CLT paga por fora: férias, 13º, FGTS, INSS e os dias parados.", "texto": "O que a CLT paga além do salário: 13º, férias de 30 dias com um terço a mais, FGTS de 8% ao mês, INSS e, conforme a empresa, benefícios. Em PJ, tudo isso sai do seu bolso.\n\nConta rápida de comparação: multiplique o salário CLT por 13,33 (13º e férias com o terço) e some cerca de 8% de FGTS. O resultado é o custo anual do seu trabalho na CLT. Divida por 12 para ter o mensal equivalente em PJ, antes de contabilizar imposto, contador e dias sem contrato.\n\nRegra de bolso usada no mercado: PJ entre 1,3 e 1,5 vezes o valor CLT para ficar no zero a zero. Abaixo de 1,3 quase sempre é perda.\n\nO que também pesa e não aparece na conta: estabilidade, aviso prévio, seguro-desemprego, acesso a crédito com juros menor, e o custo de virar empresa (contador, emissão de nota, imposto).\n\nQuando PJ faz sentido: contrato longo com escopo claro, valor bem acima do equivalente CLT, e você já com reserva para dois ou três meses sem projeto.\n\nCuidado com PJ em vaga que na prática é emprego: horário fixo, subordinação e exclusividade são sinais de vínculo. Isso é risco trabalhista para os dois lados e vale conversar com quem entende antes de aceitar.", "fontes": [], "confirmar": ["Alíquota de imposto do PJ depende do regime e do faturamento. Confirme com contador antes de fechar a conta.", "Os 1,3 a 1,5 são regra de bolso, não cálculo oficial. Cada caso muda com benefício e tempo de casa."], "area": "mercado"}, {"id": "tendencias-ti", "titulo": "Tendências de TI: como separar movimento real de hype", "tema": ["tendencias", "mercado", "ia", "cloud", "carreira", "futuro"], "resumo": "A leitura de mercado mais recente aponta demanda forte em IA, dados, BI e segurança, com empresas flexibilizando salário em cargos críticos. O resto, desconfie de quem promete prazo.", "texto": "O que o Guia Salarial 2027 da Robert Half, publicado agora, diz sobre tecnologia no Brasil: a demanda cresce com a ampliação de uso de inteligência artificial, análise de dados, business intelligence e segurança, e algumas empresas vêm ajustando a estratégia de remuneração e a flexibilidade para negociar salário em cargos críticos. É leitura de uma consultoria de recrutamento, com base nas contratações que ela fez, então vale como sinal, não como censo.\n\nCritério para separar tendência real de promessa, aplicável a qualquer tecnologia:\n\n- **Tem vaga aberta pagando?** Se aparece em anúncio com faixa e responsabilidade clara, é real.\n\n- **Tem ferramenta madura e documentação?** Se só existe em demo de conferência, ainda é aposta.\n\n- **Tem tempo de mercado?** Duas ou três edições seguidas de guia salarial citando a mesma competência é sinal mais forte que manchete de uma semana.\n\n- **Alguém já errou caro com isso?** Tecnologia que já causou incidente em produção tem mercado de quem sabe consertar.\n\nO que está consolidado na operação hoje: nuvem em boa parte das empresas, observabilidade como disciplina, automação de tarefa repetitiva e uso de IA para triagem e resumo de atendimento. O que ainda é aposta para a maioria: substituir o analista por agente autônomo em incidente crítico.\n\nConselho prático: escolha uma tendência e um fundamento. Tendência sem fundamento (só ferramenta) envelhece rápido; fundamento sem tendência (só teoria) não abre vaga.", "fontes": [{"titulo": "Robert Half, Guia Salarial 2027, tecnologia", "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"}], "confirmar": ["Tendência de consultoria olha o que ela contrata, não o mercado inteiro. Cruze com anúncios reais da sua cidade antes de decidir estudar algo por causa dela."], "area": "mercado"}, {"id": "ia-no-suporte", "titulo": "IA no suporte: o que muda de verdade no trabalho", "tema": ["ia", "suporte", "tendencias", "mercado", "futuro", "automacao"], "resumo": "IA já tira trabalho repetitivo de triagem, resumo e busca de procedimento. Não tira a responsabilidade de decidir em incidente, e é aí que o analista vale mais.", "texto": "O que a IA já faz bem em suporte, hoje, em produção: classificar e priorizar chamado, resumir thread longa de incidente, sugerir procedimento parecido com o do histórico, gerar a primeira versão de postmortem e responder dúvida repetida de usuário.\n\nO que ela ainda faz mal: decidir com informação incompleta, assumir risco em sistema crítico, perceber que o problema é político e não técnico, e dizer 'não sei' na hora certa. Modelo de linguagem inventa com convicção, o que em produção é pior que silêncio.\n\nO que isso muda para quem trabalha com suporte:\n\n- Cai o volume de chamado trivial, sobe a exigência de quem atende o chamado difícil.\n\n- Saber operar ferramenta de IA passa a ser diferencial, do mesmo jeito que saber SQL foi um dia.\n\n- Documentação boa vira ativo: é o que alimenta a busca e o modelo. Quem escreve procedimento claro ganha espaço.\n\n- Verificação vira a habilidade central. Conferir o que a ferramenta respondeu é o trabalho.\n\nComo se posicionar sem cair em moda: aprenda a usar uma ferramenta de IA no seu fluxo real (resumir incidente, escrever consulta, revisar script) e saiba explicar o que você conferiu antes de confiar. Isso vale mais que curso de prompt.", "fontes": [{"titulo": "Robert Half, Guia Salarial 2027, tecnologia (demanda por IA e dados)", "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"}], "confirmar": ["Ferramenta de IA muda rápido. O que vale hoje pode mudar em seis meses; o critério de verificação não muda."], "area": "mercado"}, {"id": "telecom-financeiro-sustentacao", "titulo": "Sustentação em telecom e financeiro: o que o mercado pede", "tema": ["telecom", "financeiro", "billing", "sustentacao", "mercado", "carreira"], "resumo": "Nesses setores a vaga pede banco relacional, agendamento, sistema operacional e noção de SLA. O diferencial é entender o processo de negócio por trás do job.", "texto": "O que aparece com força nos anúncios de sustentação em telecom e financeiro: Oracle e PL/SQL, Linux ou Unix, agendamento (Control-M e similares), integração por API e arquivo, ITIL para incidente e mudança, e leitura de log.\n\nO que separa o candidato bom do mediano nesses setores:\n\n- **Saber o que o job faz no negócio.** Em billing, um job de faturamento parado significa conta não emitida. Dizer isso na entrevista muda a conversa.\n\n- **Respeitar janela.** Telecom e banco têm janela de fechamento e período proibido para mudança. Quem entende por que a janela existe trabalha melhor.\n\n- **Saber o que é duplicidade.** Reprocessar sem conferir gera cobrança em dobro. É o tipo de erro que aparece no jornal.\n\n- **Falar com fornecedor.** Boa parte dos sistemas é de terceiro, e abrir chamado com evidência é habilidade.\n\nOnde estão as vagas: bancos, adquirentes, operadoras, empresas de meios de pagamento e as consultorias que atendem esses clientes. Costumam pagar acima da média do guia e pedir plantão ou sobreaviso.\n\nSe você já trabalhou nisso, isso é ativo: nomeie o sistema (BSCS, por exemplo), o tipo de incidente e o volume que você sustentou. Recrutador de telecom reconhece na hora.", "fontes": [{"titulo": "Robert Half, Guia Salarial 2027, tecnologia (faixas por cargo)", "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"}], "confirmar": ["Cada cliente tem stack própria. Confira no anúncio qual sistema de billing ou de core o time usa antes de citar o seu."], "area": "mercado"}, {"id": "ingles-para-ti", "titulo": "Inglês para TI: o mínimo que abre vaga", "tema": ["ingles", "carreira", "estudo", "vaga", "idioma"], "resumo": "Leitura técnica resolve a maior parte do dia a dia; conversação em reunião é o que separa quem entra de quem fica em vaga remota internacional.", "texto": "Três níveis úteis, na prática:\n\n- **Leitura**: entender documentação, mensagem de erro, changelog e thread de fornecedor. É o mínimo para trabalhar em multinacional no Brasil. Dá para chegar com estudo dirigido de seis a doze meses.\n\n- **Escrita**: escrever chamado e e-mail claro, com sintoma, horário, evidência e pedido. Erro de gramática não atrapalha; falta de estrutura atrapalha.\n\n- **Conversação**: reunião de incidente, call com fornecedor, entrevista. É o que trava promoção e vaga remota para fora.\n\nComo treinar sem curso caro: leia a documentação oficial da tecnologia que você já usa (Oracle, Linux, AWS) em inglês, escreva o resumo em português e depois em inglês. Uma página por dia. Para falar, grave você explicando um incidente em dois minutos, ouça e repita.\n\nVocabulário que rende mais em suporte: severity, outage, workaround, root cause, rollback, on-call, handover, backlog, deadline, escalation. São as palavras que aparecem em toda call.\n\nSe a vaga é remota para empresa de fora, o teste prático costuma ser conversação, não certificado. Vale mais uma call de trinta minutos por semana que um curso de duzentas horas.", "fontes": [], "confirmar": ["Cada empresa mede inglês de um jeito. Pergunte no processo se a entrevista técnica é em inglês."], "area": "mercado"}, {"id": "plantao-sobreaviso", "titulo": "Plantão e sobreaviso em suporte: como funciona e o que cobrar", "tema": ["plantao", "sobreaviso", "on-call", "suporte", "escala", "salario"], "resumo": "Plantão é ficar de prontidão fora do horário; sobreaviso é essa prontidão, e o acionamento é hora trabalhada. Combine regra de acionamento, janela e compensação antes de aceitar.", "texto": "As três coisas que costumam ser confundidas:\n\n- **Sobreaviso**: você não trabalha, mas precisa estar disponível e responder se chamarem.\n\n- **Acionamento**: quando o chamado chega e você trabalha de fato. Em geral conta como hora trabalhada, com adicional previsto em lei ou em acordo.\n\n- **Plantão presencial ou de turno**: você está trabalhando, em escala. É o caso de operação 24x7, com escala 5x2, 6x1 ou 12x36.\n\nO que perguntar antes de aceitar a vaga ou a escala:\n\n- Com que frequência há acionamento? Um por mês e dez por noite são trabalhos diferentes.\n\n- Qual o tempo máximo para responder? Cinco minutos muda sua vida, uma hora não.\n\n- O acionamento é pago como hora extra, banco de horas ou folga?\n\n- Existe janela de descanso depois de acionamento de madrugada?\n\n- Quantas pessoas dividem a escala? Escala de duas pessoas vira plantão toda semana.\n\nSobre a lei: a CLT trata de sobreaviso e de trabalho em regime de prontidão, e convenção coletiva da categoria costuma definir o valor. O percentual e a forma de pagamento mudam por acordo, então confirme na convenção da sua categoria ou com o sindicato antes de assumir um número.\n\nNa entrevista, perguntar sobre plantão mostra maturidade, não medo de trabalho. Quem pergunta a regra costuma ser quem já carregou plantão.", "fontes": [], "confirmar": ["Valor e regra de sobreaviso vêm de convenção coletiva e de acordo interno. Confirme com o RH e com o sindicato da categoria antes de aceitar.", "Escala muda com o tamanho do time. Pergunte quantas pessoas estão na rodada hoje."], "area": "mercado"}, {"id": "certificacoes-suporte", "titulo": "Certificações que pesam em suporte e sustentação", "tema": ["certificacao", "estudo", "carreira", "itil", "oracle", "linux", "cloud"], "resumo": "Escolha pela vaga que você quer, não pela lista mais bonita: ITIL para atendimento, Oracle SQL para banco, LPIC-1 para Linux, fundamentos de nuvem para infraestrutura.", "texto": "As que aparecem em anúncio de suporte e sustentação, com o emissor:\n\n- **ITIL 4 Foundation** (PeopleCert): vocabulário de incidente, problema, mudança e SLA. É a que mais aparece em service desk e ajuda na entrevista, mesmo sem exigência formal.\n\n- **Oracle Database SQL, exame 1Z0-071** (Oracle University): dá a certificação Oracle Database SQL Certified Associate. Peso alto em vaga que pede PL/SQL.\n\n- **LPIC-1** (Linux Professional Institute): dois exames, 101-500 e 102-500, 90 minutos e 60 questões cada, sem pré-requisito. É a certificação de Linux mais reconhecida em infraestrutura.\n\n- **AWS Certified** e **Microsoft Azure** (fundamentos e associado): a de fundamentos vale como vocabulário de nuvem; a associada já pede prática. Nas certificações Microsoft de associado, especialista e especialidade, a renovação é anual, gratuita e feita por avaliação online; as de fundamentos não expiram.\n\n- **CKA, Certified Kubernetes Administrator** (Linux Foundation): só faz sentido se contêiner já está no seu dia a dia. O site cobrava US$ 445 só o exame em dezembro de 2026, com 12 meses para agendar e duas tentativas.\n\n- **Control-M** (BMC): treinamento oficial costuma ser pago e caro; em muita empresa o acesso vem pelo cliente. Vale aprender a ferramenta no trabalho antes de investir.\n\nCritério de escolha: pegue as cinco últimas vagas que você quis e conte qual certificação aparece em três delas. Essa vem primeiro. Uma certificação concluída vale mais que três começadas.", "fontes": [{"titulo": "ITIL 4 Foundation, PeopleCert", "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565"}, {"titulo": "Oracle Database SQL, exame 1Z0-071", "url": "https://education.oracle.com/oracle-database-sql/pexam_1Z0-071"}, {"titulo": "LPIC-1, Linux Professional Institute", "url": "https://www.lpi.org/our-certifications/lpic-1-overview/"}, {"titulo": "Renovação de certificação Microsoft", "url": "https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification"}, {"titulo": "Certified Kubernetes Administrator, Linux Foundation", "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/"}], "confirmar": ["Preço, validade e idioma mudam. Confira no site do emissor antes de comprar voucher.", "Certificação não substitui experiência na entrevista técnica. Ela abre a porta, não passa na conversa."], "area": "tecnico"}, {"id": "oracle-sql-plsql", "titulo": "Oracle SQL e PL/SQL: por onde estudar e o que praticar", "tema": ["oracle", "sql", "plsql", "banco", "estudo", "sustentacao"], "resumo": "Para sustentação, o que rende é consulta de diagnóstico: juntar tabela, achar transação travada, ver plano de execução e ler procedure de negócio.", "texto": "Sequência que funciona, do básico ao que a vaga pede:\n\n1. **Consulta**: SELECT com JOIN, GROUP BY, subconsulta, função de janela. É o que você usa todo dia para provar o que aconteceu.\n\n2. **Diagnóstico**: ver sessão ativa e bloqueio (`v$session`, `v$lock`), achar SQL que está demorando (`v$sql`), ler plano de execução com `EXPLAIN PLAN`.\n\n3. **Objeto**: entender índice, constraint, sinônimo, partição. Saber quando o índice atrapalha é pergunta clássica de entrevista.\n\n4. **PL/SQL**: procedure, function, trigger, tratamento de exceção, cursor. Para sustentação, o objetivo é ler e entender, não escrever do zero.\n\nComo praticar sem licença paga: use Oracle Database Free em contêiner ou uma instância de estudo na nuvem, crie tabela pequena com dado fictício e reproduza um caso de bloqueio e um de consulta lenta. Isso vira história de entrevista.\n\nA certificação correspondente é o exame 1Z0-071 (Oracle Database SQL Certified Associate). Ela cobre SQL, não PL/SQL avançado; para PL/SQL o estudo é por conta.\n\nErro comum: decorar sintaxe e nunca rodar. Em banco, quem já viu o erro na tela aprende mais rápido que quem leu capítulo.", "fontes": [{"titulo": "Oracle Database SQL, exame 1Z0-071", "url": "https://education.oracle.com/oracle-database-sql/pexam_1Z0-071"}], "confirmar": ["A versão do Oracle muda entre clientes. Confirme no anúncio se é 11g, 12c, 19c ou 23ai, porque nome de view e recurso muda."], "area": "tecnico"}, {"id": "linux-shell-sustentacao", "titulo": "Linux e shell para quem sustenta sistema em produção", "tema": ["linux", "shell", "unix", "sustentacao", "infraestrutura", "estudo"], "resumo": "O que a vaga cobra é achar processo, ver recurso, ler log e automatizar a tarefa repetida. Não é administrar servidor do zero.", "texto": "Comandos que aparecem em quase todo incidente:\n\n- Processo e recurso: `ps`, `top`, `free`, `df -h`, `du -sh`, `lsof`, `uptime`.\n\n- Log: `tail -f`, `grep`, `zgrep`, `awk`, `sed`, `journalctl`, `dmesg`.\n\n- Rede: `ss -lntp`, `netstat`, `curl -v`, `ping`, `traceroute`, `telnet` para testar porta.\n\n- Arquivo e permissão: `find`, `chmod`, `chown`, `tar`, `scp`, `rsync`.\n\n- Agendamento: `crontab -l`, `at`, e o agendador da empresa quando não é cron.\n\nO que separa quem sabe de quem decorou: saber combinar. `grep ERROR arquivo.log | awk '{print $5}' | sort | uniq -c | sort -rn | head` responde 'qual erro mais aparece' em uma linha.\n\nScript de sustentação que vale escrever: verificação de espaço em disco que avisa antes de encher, coleta de evidência de incidente (processo, conexão, últimas linhas de log, uso de memória) num arquivo só, e reprocessamento com conferência antes e depois.\n\nPara certificar, LPIC-1 é a porta de entrada reconhecida: dois exames, sem pré-requisito, com objetivo publicado no site do LPI.", "fontes": [{"titulo": "LPIC-1, Linux Professional Institute", "url": "https://www.lpi.org/our-certifications/lpic-1-overview/"}], "confirmar": ["Distribuição muda comando (RHEL, Debian, SUSE, AIX). Confirme qual o cliente usa antes de responder na entrevista."], "area": "tecnico"}, {"id": "control-m-agendamento", "titulo": "Agendamento com Control-M: o que saber", "tema": ["control-m", "agendamento", "job", "sustentacao", "infraestrutura"], "resumo": "O trabalho não é apertar botão de rodar job: é entender dependência, janela e o que acontece quando o job falha no meio do fluxo.", "texto": "Conceitos que a entrevista cobra:\n\n- **Job, folder e fluxo**: o que é cada um e como a dependência entre eles é declarada (condição de entrada e de saída).\n\n- **Ordem e paralelismo**: dois jobs que não podem rodar juntos, e como isso é garantido.\n\n- **Janela de execução**: horário em que o fluxo tem de terminar, e o que acontece quando passa.\n\n- **Rerun**: rodar de novo sem duplicar dado. É a pergunta que mais separa candidato.\n\n- **Alerta e escalação**: quem é avisado, em quanto tempo, e o que fazer se ninguém responder.\n\nO que faz diferença no dia a dia: antes de dar rerun, saber se o job escreve, atualiza ou apaga; saber se existe chave de controle para conferir o que já entrou; e saber qual job a jusante depende dele.\n\nComo estudar sem licença: a BMC publica documentação e o produto é vendido como SaaS ou on-premises. Muita gente aprende dentro do cliente. Se a vaga pede Control-M e você não tem acesso, aprenda os conceitos de orquestração de fluxo (dependência, SLA, rerun idempotente), que transferem para qualquer agendador, e diga isso na entrevista.", "fontes": [{"titulo": "BMC Control-M, página oficial do produto", "url": "https://www.bmc.com/it-solutions/control-m.html"}], "confirmar": ["Cada cliente organiza os folders do seu jeito. O que se aprende é o conceito, não a tela específica."], "area": "tecnico"}, {"id": "observabilidade-logs", "titulo": "Log, métrica e trace: como investigar incidente sem se perder", "tema": ["observabilidade", "log", "incidente", "sustentacao", "monitoracao", "diagnostico"], "resumo": "Comece pelo horário do primeiro erro, separe causa de consequência e confirme com uma segunda fonte antes de concluir.", "texto": "Ordem de investigação que funciona:\n\n1. **Delimite o tempo**: quando começou, quando piorou. Sem janela, log de milhão de linhas não se lê.\n\n2. **Ache o primeiro sinal**, não o mais barulhento. O erro que se repete 500 vezes costuma ser consequência de um aviso que apareceu uma vez.\n\n3. **Agrupe**: conte mensagem parecida em vez de ler uma a uma. Mensagem repetida com id diferente é a mesma assinatura.\n\n4. **Cruze com outra fonte**: métrica de CPU, fila, banco, latência do fornecedor. Uma fonte só engana.\n\n5. **Registre a evidência** com horário e trecho. Quem reporta incidente sem evidência volta a investigar.\n\nAs três fontes, para não confundir: log é evento com detalhe, métrica é número ao longo do tempo, trace é o caminho de uma requisição entre serviços. Para responder 'por que falhou', log; 'quando piorou', métrica; 'onde travou', trace.\n\nCuidado clássico: correlação não é causa. Dois eventos no mesmo minuto podem ser ambos consequência de um terceiro. Antes de fechar a causa, pergunte o que mais mudou naquele horário: deploy, job, configuração, rede.", "fontes": [], "confirmar": ["Ferramenta muda por empresa (Elastic, Splunk, Grafana, Datadog, Zabbix). O método é o mesmo; a consulta muda."], "area": "tecnico"}, {"id": "cloud-para-sustentacao", "titulo": "Cloud para quem vem de sustentação: o que estudar primeiro", "tema": ["cloud", "aws", "azure", "carreira", "estudo", "infraestrutura"], "resumo": "Aprenda primeiro o que muda no seu trabalho: identidade, rede, log e custo. Serviço novo se aprende depois, e rápido.", "texto": "Ordem que rende para quem já sustenta sistema:\n\n1. **Identidade e permissão**: usuário, papel, política. A maior parte dos incidentes de nuvem é permissão negada ou credencial vencida.\n\n2. **Rede**: VPC ou VNet, sub-rede, rota, grupo de segurança, firewall. Se você já sabia testar porta em servidor, aqui é o mesmo raciocínio com outro nome.\n\n3. **Log e monitoração**: onde fica o log do serviço, como consultar, como criar alerta. Sem isso você fica cego.\n\n4. **Custo**: entender o que gera cobrança. Em nuvem, custo é parte da sustentação.\n\n5. **Um serviço de computação e um de banco**: instância, contêiner, banco gerenciado. Só depois disso vale estudar o catálogo inteiro.\n\nCertificação de fundamentos (AWS Certified Cloud Practitioner ou Microsoft Azure Fundamentals) serve para dar vocabulário, e nas certificações Microsoft de fundamentos não há expiração. A associada já pede prática e, nas certificações Microsoft de associado, a renovação é anual e gratuita por avaliação online.\n\nComo praticar sem gastar: camada gratuita dos provedores, contêiner local simulando serviço, e um projeto pequeno de verdade (subir uma API com banco e log). Projeto publicado vale mais que certificado sem uso.\n\nErro comum: começar pelo serviço da moda. Comece pelo que você já sustenta no servidor e descubra como fica na nuvem.", "fontes": [{"titulo": "AWS Certification, perguntas frequentes", "url": "https://aws.amazon.com/certification/faqs/"}, {"titulo": "Renovação de certificação Microsoft", "url": "https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification"}, {"titulo": "Robert Half, Guia Salarial 2027 (faixa de Especialista de Cloud)", "url": "https://www.roberthalf.com/br/pt/vagas-detalhes/analista-de-suporte-pleno/sao-paulo"}], "confirmar": ["Camada gratuita e preço de exame mudam. Confira no site do provedor antes de planejar gasto.", "Cada empresa usa um provedor. Se a vaga pede Azure, estudar Azure."], "area": "tecnico"}, {"id": "devops-sre-transicao", "titulo": "De sustentação para DevOps ou SRE: roteiro realista", "tema": ["devops", "sre", "carreira", "cloud", "automacao", "transicao"], "resumo": "Você já tem metade do caminho: entende produção e incidente. Falta automatizar, versionar e medir. Seis a doze meses de estudo dirigido cobrem o básico.", "texto": "O que você já tem de sustentação e o SRE aproveita: leitura de log, diagnóstico de incidente, noção de SLA, sangue frio em produção.\n\nO que falta, na ordem:\n\n1. **Git de verdade**: branch, pull request, revisão. Não é opcional.\n\n2. **Script e automação**: Python ou shell para tarefa repetida, com teste.\n\n3. **Contêiner**: Docker, imagem, volume, rede. Depois orquestração (Kubernetes), se a vaga pedir.\n\n4. **Pipeline**: integração e entrega contínua, nem que seja um GitHub Actions simples.\n\n5. **Infraestrutura como código**: Terraform ou Ansible, aplicado a um projeto seu.\n\n6. **Observabilidade**: métrica, alerta, painel, e o conceito de error budget.\n\nPlano de 12 semanas, quatro horas por semana: quatro semanas de Git e script com projeto, quatro de contêiner, quatro de pipeline e infraestrutura como código no mesmo projeto. No fim você tem um repositório que mostra o caminho inteiro, não um certificado solto.\n\nSobre certificação: CKA pesa, mas cobra prática e custa US$ 445 só o exame no site da Linux Foundation em dezembro de 2026. Só vale quando contêiner já é rotina.\n\nComo contar isso na entrevista: 'eu sustentava X, automatizei Y, reduzi Z'. Quem vem de operação tem história real, e isso é vantagem sobre quem só fez curso.", "fontes": [{"titulo": "Certified Kubernetes Administrator, Linux Foundation", "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/"}], "confirmar": ["Vaga de DevOps varia muito entre empresa pequena (faz tudo) e grande (papel específico). Leia o anúncio antes de montar o plano."], "area": "tecnico"}, {"id": "como-avaliar-curso", "titulo": "Como avaliar um curso antes de pagar", "tema": ["curso", "estudo", "carreira", "investimento", "certificacao"], "resumo": "Olhe ementa com nome de tecnologia, carga horária prática, projeto final e quem dá aula. Certificado bonito no fim não paga o curso.", "texto": "Checklist, na ordem em que eu olharia:\n\n1. **Ementa com nome do que se aprende.** 'Fundamentos de dados' não diz nada; 'SQL: JOIN, subconsulta, índice' diz.\n\n2. **Proporção de prática.** Aula só de slide não forma. Procure laboratório, exercício e projeto.\n\n3. **Projeto final publicável.** Se o curso termina com algo que você pode mostrar no GitHub, vale mais.\n\n4. **Quem ensina.** Professor com experiência de operação explica o que dá errado; só teórico explica o que deveria funcionar.\n\n5. **Preço comparado.** Compare com a alternativa gratuita: documentação oficial, curso do próprio fabricante, material aberto. Muitas vezes o pago vende só organização.\n\n6. **Se prepara para certificação**, confira se o conteúdo cobre o objetivo oficial publicado pelo emissor. Curso que promete 'preparar para a certificação X' sem alinhar ao objetivo é aposta.\n\n7. **Reclamação recorrente.** Leia avaliação de quem já terminou, não de quem acabou de comprar.\n\nSinais de alerta: promessa de salário, prazo garantido de emprego, 'mercado precisa de X mil profissionais', preço com contagem regressiva e depoimento só de quem acabou de entrar.\n\nRegra prática: antes de pagar caro, faça a primeira semana de graça (documentação oficial ou curso introdutório). Se você não termina a primeira semana, não termina o curso.", "fontes": [], "confirmar": ["Preço e promoção mudam toda semana. O critério de avaliação não muda; use ele antes do desconto."], "area": "tecnico"}, {"id": "integracao-timeout", "titulo": "Integração com timeout: como investigar sem chutar", "tema": ["integracao", "timeout", "api", "incidente", "diagnostico", "sustentacao", "rede"], "resumo": "Antes de acusar o sistema externo, meça em qual etapa o tempo vai embora: sua aplicação, a rede ou o outro lado. E confira se a retentativa já duplicou o registro.", "texto": "Ordem que economiza tempo de incidente:\n\n1. **Delimite**: desde quando, atinge todos os chamados ou só alguns, e qual operação (consulta, envio, consulta de status).\n\n2. **Meça cada etapa**: horário de início e fim da chamada no log da sua aplicação, latência de rede até o mesmo destino e, se a chamada depende de banco, o tempo da consulta.\n\n3. **Separe os três suspeitos**: aplicação (fila, pool de conexão, thread presa), rede (DNS, firewall, proxy) e destino (o outro sistema lento, fora do ar ou respondendo devagar para todos).\n\n4. **Compare com o histórico**: o mesmo endpoint era rápido ontem? O que mudou no horário (deploy, volume, configuração, certificado)?\n\n5. **Leia o erro com precisão**: `Read timed out` é o destino não responder no prazo; `connect timed out` é não conseguir abrir a conexão, o que aponta para rede, firewall ou DNS; `ConnectionPoolTimeout` é o seu pool esgotado, problema seu e não do fornecedor.\n\n6. **Confira timeout e retentativa**: valor configurado, quantas tentativas, se existe espera entre elas e se a chamada usa chave de idempotência. Retentativa sem idempotência duplica cobrança, pedido e registro.\n\n7. **Registre a evidência**: horário, endpoint, tempo medido, código de retorno, identificador de correlação e o que o outro lado vê no mesmo horário.\n\nO que costuma ser, na prática: destino lento com retentativa ampliando a carga, pool pequeno para o volume, consulta pesada dentro do fluxo, lote grande em uma chamada só, certificado vencido ou proxy no caminho.\n\nQuando escalar: com número. Latência medida, taxa de erro, janela de horário e requisição de exemplo. Chamado de fornecedor com \"está lento\" volta com \"está normal\".\n\nDepois do incidente: ajustar timeout e retentativa com idempotência, dividir lote, monitorar latência por endpoint e deixar o procedimento escrito para o próximo plantão.", "fontes": [], "confirmar": ["Timeout e política de retentativa são decisão do time e do fornecedor. Não mude em produção sem combinar.", "Chave de idempotência depende do contrato da API. Confira na documentação do fornecedor antes de assumir que ela existe."], "area": "tecnico"}]</script>
+  <script id="config-busca" type="application/json">{"stopwords": ["a", "acha", "acho", "ai", "ainda", "ao", "aos", "aquela", "aquele", "aqui", "aquilo", "as", "assim", "ate", "bem", "boa", "bom", "cara", "com", "como", "consigo", "da", "dar", "das", "de", "dela", "dele", "deveria", "devo", "dia", "disso", "disto", "do", "dos", "e", "ela", "elas", "ele", "eles", "em", "entao", "entre", "era", "essa", "esse", "esta", "este", "eu", "existe", "existem", "favor", "faz", "fazer", "foi", "fui", "funciona", "funcionam", "gente", "gostaria", "ha", "havia", "isso", "isto", "ja", "la", "lhe", "mais", "mas", "me", "menos", "meu", "meus", "minha", "minhas", "muito", "na", "naquilo", "nas", "nisso", "no", "noite", "nos", "o", "obrigada", "obrigado", "oi", "ola", "onde", "os", "ou", "para", "pena", "pode", "por", "porque", "porquê", "posso", "pouco", "pra", "precisa", "preciso", "quais", "qual", "quando", "que", "quem", "queria", "quero", "saber", "sao", "se", "sem", "ser", "seria", "seu", "seus", "so", "sob", "sobre", "sou", "sua", "suas", "tambem", "tarde", "te", "tem", "tenho", "ter", "ti", "tipo", "tirar", "tu", "têm", "um", "uma", "umas", "uns", "usar", "vai", "vale", "voce", "vocês", "vou"], "k1": 1.4, "b": 0.65, "limite": 2, "pontosMinimos": 4.0, "coberturaMinima": 0.5, "proporcaoSecundaria": 0.6}</script>
+  <script>
+/* Porte em JavaScript da busca do projeto, usado só na demo estática.
+ *
+ * A regra é a mesma do Python (assistente/busca.py): tokenização, radical,
+ * stopword e pontuação BM25. A lista de stopword e os parâmetros vêm do
+ * Python na hora de gerar a página, para não existirem duas verdades.
+ * `ferramentas/paridade.py` compara o resultado dos dois e falha se
+ * divergirem.
+ */
+(function (raiz) {
+  "use strict";
+
+  const PALAVRA = /[a-z0-9][a-z0-9+#._/-]*/g;
+
+  function normalizar(texto) {
+    return String(texto)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function radical(palavra) {
+    if (palavra.endsWith("coes") && palavra.length > 5) return palavra.slice(0, -4) + "cao";
+    if (palavra.endsWith("ais") && palavra.length > 5) return palavra.slice(0, -3) + "al";
+    if (palavra.endsWith("eis") && palavra.length > 5) return palavra.slice(0, -3) + "el";
+    if (palavra.endsWith("ns") && palavra.length > 5) return palavra.slice(0, -2) + "m";
+    if (palavra.endsWith("s") && palavra.length > 3) return palavra.slice(0, -1);
+    return palavra;
+  }
+
+  function criarBuscador(config) {
+    const stopwords = new Set(config.stopwords);
+    const K1 = config.k1;
+    const B = config.b;
+
+    function termosComOriginal(texto) {
+      const pares = [];
+      const achados = normalizar(texto).match(PALAVRA) || [];
+      for (let bruto of achados) {
+        bruto = bruto.replace(/^[._/-]+/, "").replace(/[._/-]+$/, "");
+        if (!bruto) continue;
+        const raiz = radical(bruto);
+        if (stopwords.has(raiz) || stopwords.has(bruto) || raiz.length < 2) continue;
+        pares.push([raiz, bruto]);
+      }
+      return pares;
+    }
+
+    function tokenizar(texto) {
+      return termosComOriginal(texto).map(([raiz]) => raiz);
+    }
+
+    function montarIndice(entradas) {
+      const pesos = new Map();
+      const textos = new Map();
+      const documentosPorTermo = new Map();
+      let somaTamanhos = 0;
+
+      for (const entrada of entradas) {
+        const contagem = new Map();
+        const somar = (lista, peso) => {
+          for (const termo of tokenizar(lista)) {
+            contagem.set(termo, (contagem.get(termo) || 0) + peso);
+          }
+        };
+        somar(entrada.titulo || "", 3);
+        somar((entrada.tema || []).join(" "), 2);
+        somar(entrada.resumo || "", 1.2);
+        somar(entrada.texto || "", 1);
+
+        let tamanho = 0;
+        for (const valor of contagem.values()) tamanho += valor;
+        somaTamanhos += tamanho;
+        pesos.set(entrada.id, { contagem, tamanho });
+        textos.set(
+          entrada.id,
+          normalizar([entrada.titulo || "", (entrada.tema || []).join(" "), entrada.resumo || "", entrada.texto || ""].join(" "))
+        );
+        for (const termo of contagem.keys()) {
+          documentosPorTermo.set(termo, (documentosPorTermo.get(termo) || 0) + 1);
+        }
+      }
+
+      const total = entradas.length;
+      const tamanhoMedio = total ? somaTamanhos / total : 1;
+
+      function idf(termo) {
+        return Math.log((total + 1) / ((documentosPorTermo.get(termo) || 0) + 1)) + 1;
+      }
+
+      return { entradas, pesos, textos, idf, tamanhoMedio };
+    }
+
+    function buscar(indice, pergunta, limite) {
+      const pares = termosComOriginal(pergunta);
+      const termos = [];
+      const original = new Map();
+      for (const [raiz, forma] of pares) {
+        if (!original.has(raiz)) original.set(raiz, forma);
+        if (!termos.includes(raiz)) termos.push(raiz);
+      }
+      if (!termos.length) return [];
+
+      const frase = termos.join(" ");
+      const resultados = [];
+
+      for (const entrada of indice.entradas) {
+        const doc = indice.pesos.get(entrada.id);
+        const casados = termos.filter((t) => doc.contagem.has(t));
+        if (!casados.length) continue;
+
+        let pontos = 0;
+        for (const termo of casados) {
+          const frequencia = doc.contagem.get(termo);
+          const normalizacao = 1 - B + B * (doc.tamanho / indice.tamanhoMedio);
+          pontos += (indice.idf(termo) * (frequencia * (K1 + 1))) / (frequencia + K1 * normalizacao);
+        }
+        if (casados.length > 1 && indice.textos.get(entrada.id).includes(frase)) pontos += 1.5;
+
+        const cobertura = casados.length / termos.length;
+        if (cobertura < config.coberturaMinima) continue;
+
+        resultados.push({
+          entrada,
+          pontos: Math.round(pontos * 10000) / 10000,
+          cobertura: Math.round(cobertura * 100) / 100,
+          termos: casados,
+          termos_fora: termos.filter((t) => !doc.contagem.has(t)).map((t) => original.get(t)),
+        });
+      }
+
+      resultados.sort((a, b) => b.pontos - a.pontos || b.cobertura - a.cobertura);
+      return resultados.slice(0, limite || config.limite);
+    }
+
+    return { buscar, montarIndice, tokenizar };
+  }
+
+  raiz.BuscaDemo = { criarBuscador, normalizar };
+})(typeof window !== "undefined" ? window : globalThis);
+
+  </script>
+  <script>
+    window.BASE_CONHECIMENTO = JSON.parse(document.getElementById("base-conhecimento").textContent);
+    window.CONFIG_BUSCA = JSON.parse(document.getElementById("config-busca").textContent);
+  </script>
+  <script>
+/* Demo estática: mesma busca, mesma formatação de resposta, sem servidor.
+ *
+ * Serve para o GitHub Pages: quem abre a página conversa com a base curada
+ * sem instalar nada e sem chave de API. O modo com modelo de linguagem só
+ * existe rodando o projeto localmente (python3 assistente.py).
+ */
+(() => {
+  "use strict";
+
+  const { criarBuscador } = window.BuscaDemo;
+  const base = window.BASE_CONHECIMENTO;
+  const config = window.CONFIG_BUSCA;
+  const buscador = criarBuscador(config);
+  const indice = buscador.montarIndice(base);
+
+  const conversa = document.getElementById("conversa");
+  const formulario = document.getElementById("composer");
+  const campo = document.getElementById("pergunta");
+  const botao = document.getElementById("enviar");
+  const limpar = document.getElementById("limpar");
+  const sugestoes = document.getElementById("sugestoes");
+
+  const escapar = (texto) =>
+    String(texto).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+  function inline(texto) {
+    return texto
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/(https?:\/\/[^\s<]+[^\s<.,;:)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  }
+
+  function formatar(texto) {
+    const saida = [];
+    let listaAberta = null;
+    const fechar = () => {
+      if (listaAberta) {
+        saida.push(`</${listaAberta}>`);
+        listaAberta = null;
+      }
+    };
+    for (const linha of escapar(texto).split("\n")) {
+      const t = linha.trim();
+      if (!t) {
+        continue; // linha em branco não fecha a lista: mantém a numeração
+      }
+      const marcador = t.match(/^[-*]\s+(.*)$/);
+      const numerada = t.match(/^\d+\.\s+(.*)$/);
+      if (marcador || numerada) {
+        const tipo = marcador ? "ul" : "ol";
+        if (listaAberta !== tipo) {
+          fechar();
+          saida.push(`<${tipo}>`);
+          listaAberta = tipo;
+        }
+        saida.push(`<li>${inline((marcador || numerada)[1])}</li>`);
+        continue;
+      }
+      fechar();
+      saida.push(`<p>${inline(t)}</p>`);
+    }
+    fechar();
+    return saida.join("");
+  }
+
+  function formatarEntrada(entrada, principal) {
+    const partes = [];
+    if (principal) {
+      partes.push(`**${entrada.titulo}**`, entrada.resumo.trim(), entrada.texto.trim());
+    } else {
+      const temas = (entrada.tema || []).slice(0, 3).join(", ");
+      partes.push(`**Também pode ajudar:** ${entrada.titulo}` + (temas ? ` (${temas})` : ""));
+    }
+    if (principal && entrada.confirmar && entrada.confirmar.length) {
+      partes.push("**Confirme antes de usar**");
+      partes.push(entrada.confirmar.map((item) => `- ${item}`).join("\n"));
+    }
+    return partes.join("\n\n");
+  }
+
+  function naoSei() {
+    const porArea = new Map();
+    for (const entrada of base) {
+      if (!porArea.has(entrada.area)) porArea.set(entrada.area, entrada.titulo);
+    }
+    return (
+      "Não tenho isso na base, e prefiro não improvisar.\n\n" +
+      `O que eu cubro hoje inclui: ${[...porArea.values()].join("; ")}.\n\n` +
+      "Se a pergunta for sobre salário, preço de curso ou exigência de vaga, o caminho é conferir na fonte: " +
+      "Robert Half, Glassdoor e o anúncio da própria vaga."
+    );
+  }
+
+  function responder(pergunta) {
+    const achados = buscador.buscar(indice, pergunta, config.limite);
+    if (!achados.length || achados[0].pontos < config.pontosMinimos || achados[0].cobertura < config.coberturaMinima) {
+      return { resposta: naoSei(), fontes: [], cobertura: 0, achados: [] };
+    }
+    const blocos = [formatarEntrada(achados[0].entrada, true)];
+    for (const achado of achados.slice(1)) {
+      if (achado.pontos < achados[0].pontos * config.proporcaoSecundaria) continue;
+      blocos.push(formatarEntrada(achado.entrada, false));
+    }
+    const fora = (achados[0].termos_fora || []).filter((t) => t.length >= 5).slice(0, 3);
+    if (fora.length) {
+      blocos.push(
+        `Não achei nada na base sobre: ${fora.join(", ")}. ` +
+          "Se for importante, vale conferir na fonte oficial."
+      );
+    }
+    const fontes = (achados[0].entrada.fontes || []).slice();
+    return { resposta: blocos.join("\n\n"), fontes, cobertura: achados[0].cobertura, achados };
+  }
+
+  function rolar() {
+    conversa.lastElementChild?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }
+
+  function adicionar(papel, html) {
+    const bloco = document.createElement("div");
+    bloco.className = `mensagem mensagem--${papel}`;
+    const corpo = document.createElement("div");
+    corpo.className = "mensagem__corpo";
+    corpo.innerHTML = html;
+    bloco.appendChild(corpo);
+    conversa.appendChild(bloco);
+    rolar();
+    return bloco;
+  }
+
+  function perguntar(texto) {
+    const pergunta = String(texto || "").trim();
+    if (!pergunta) return;
+    sugestoes.hidden = true;
+    adicionar("usuario", `<p>${escapar(pergunta)}</p>`);
+
+    const resultado = responder(pergunta);
+    const bloco = adicionar("assistente", formatar(resultado.resposta));
+
+    if (resultado.fontes.length) {
+      const fontes = document.createElement("div");
+      fontes.className = "fontes";
+      const titulo = document.createElement("span");
+      titulo.textContent = "Fontes";
+      fontes.appendChild(titulo);
+      for (const fonte of resultado.fontes.slice(0, 4)) {
+        const link = document.createElement("a");
+        link.href = fonte.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = fonte.titulo;
+        fontes.appendChild(link);
+      }
+      bloco.appendChild(fontes);
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const modo = document.createElement("span");
+    modo.className = "meta__modo";
+    modo.textContent = "demo estática, sem IA";
+    meta.appendChild(modo);
+    if (resultado.cobertura > 0) {
+      const cobertura = document.createElement("span");
+      cobertura.textContent = `termos da pergunta cobertos: ${Math.round(resultado.cobertura * 100)}%`;
+      meta.appendChild(cobertura);
+    }
+    bloco.appendChild(meta);
+  }
+
+  formulario.addEventListener("submit", (evento) => {
+    evento.preventDefault();
+    const texto = campo.value;
+    campo.value = "";
+    campo.style.height = "auto";
+    perguntar(texto);
+  });
+
+  campo.addEventListener("keydown", (evento) => {
+    if (evento.key === "Enter" && !evento.shiftKey) {
+      evento.preventDefault();
+      formulario.requestSubmit();
+    }
+  });
+
+  campo.addEventListener("input", () => {
+    campo.style.height = "auto";
+    campo.style.height = `${Math.min(campo.scrollHeight, 160)}px`;
+  });
+
+  sugestoes.addEventListener("click", (evento) => {
+    const alvo = evento.target.closest(".sugestao");
+    if (alvo) perguntar(alvo.textContent.trim());
+  });
+
+  limpar.addEventListener("click", () => {
+    conversa.innerHTML = "";
+    sugestoes.hidden = false;
+    adicionar("assistente", "<p>Conversa limpa. Pergunte sobre suporte, infraestrutura, certificação, currículo ou salário.</p>");
+    campo.focus();
+  });
+
+  campo.focus();
+})();
+
+  </script>
+</body>
+</html>

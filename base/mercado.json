@@ -1,0 +1,266 @@
+{
+  "area": "mercado",
+  "entradas": [
+    {
+      "id": "salarios-suporte-sao-paulo",
+      "titulo": "Quanto ganha quem trabalha com suporte e infraestrutura em São Paulo",
+      "tema": [
+        "salario",
+        "mercado",
+        "suporte",
+        "infraestrutura",
+        "carreira"
+      ],
+      "resumo": "Referência de dezembro de 2026, guia da Robert Half para São Paulo, em valores mensais: júnior de suporte tem mediana de R$ 4.700, pleno R$ 6.800, sênior R$ 8.850.",
+      "texto": [
+        "Faixas do Guia Salarial 2027 da Robert Half, páginas de cargo filtradas por São Paulo, consultadas em 28/12/2026. São valores mensais, do 25º ao 75º percentil:",
+        "- **Analista de Suporte Júnior**: R$ 3.550 / R$ 4.700 / R$ 6.000",
+        "- **Analista de Suporte Pleno**: R$ 5.150 / R$ 6.800 / R$ 8.700",
+        "- **Analista de Suporte Sênior**: R$ 6.800 / R$ 8.850 / R$ 11.350",
+        "- **Analista de Infraestrutura Júnior**: R$ 4.400 / R$ 5.750 / R$ 7.350",
+        "- **Analista de Infraestrutura Pleno**: R$ 6.400 / R$ 8.350 / R$ 10.750",
+        "- **Analista de Infraestrutura Sênior**: R$ 10.000 / R$ 13.000 / R$ 16.750",
+        "- **Especialista de Cloud**: R$ 12.500 / R$ 15.600 / R$ 20.150",
+        "- **Coordenador de Infraestrutura**: R$ 12.050 / R$ 15.600 / R$ 20.150",
+        "Como ler isso: o 25º percentil é quem está começando na função, a mediana é quem já faz o trabalho sem supervisão, o 75º é quem tem qualificação diferenciada e está pronto para o próximo passo. A distância entre mediana de suporte sênior e especialista de cloud mostra onde o mercado paga mais na virada para infraestrutura e nuvem.",
+        "O guia é média de mercado de quem a consultoria colocou. Vaga de banco e de telecom costuma pagar acima; consultoria de serviço costuma pagar abaixo com benefícios."
+      ],
+      "fontes": [
+        {
+          "titulo": "Robert Half, Guia Salarial 2027, tecnologia",
+          "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"
+        },
+        {
+          "titulo": "Robert Half, Analista de Suporte Pleno em São Paulo (tabela de cargos relacionados)",
+          "url": "https://www.roberthalf.com/br/pt/vagas-detalhes/analista-de-suporte-pleno/sao-paulo"
+        },
+        {
+          "titulo": "Robert Half, Analista de Suporte Júnior em São Paulo",
+          "url": "https://www.roberthalf.com/br/pt/vagas-detalhes/analista-de-suporte-junior/sao-paulo"
+        }
+      ],
+      "confirmar": [
+        "O guia é referência, não oferta. Confira a faixa no anúncio da vaga e compare com Glassdoor antes de responder pretensão.",
+        "Os valores mudam a cada edição do guia. Reconfira a data antes de usar o número numa negociação."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "negociar-salario",
+      "titulo": "Como responder pretensão salarial e negociar",
+      "tema": [
+        "salario",
+        "negociacao",
+        "pretensao",
+        "carreira",
+        "entrevista"
+      ],
+      "resumo": "Pesquise a faixa, dê um número com margem para cima, nunca invente o salário atual e negocie o pacote, não só o fixo.",
+      "texto": [
+        "Antes da conversa, monte três números: o mínimo que você aceita, o que você considera justo e o que você pede. O pedido fica 10% a 15% acima do justo, para caber a contraproposta.",
+        "Onde pesquisar: guia da Robert Half para o cargo e a cidade, Glassdoor, e, o mais confiável, anúncios que publicam faixa. Três fontes que concordam valem mais que uma que você gostou.",
+        "Quando perguntarem 'qual sua pretensão':",
+        "- Se você tem o número pesquisado, responda a faixa: 'para esse escopo, entre X e Y, e me interessa o pacote completo'.",
+        "- Se não tem, devolva com pergunta: 'qual a faixa aprovada para a posição?'.",
+        "- Nunca infle o salário atual. Em empresa grande a verificação é comum, e perder a oferta por isso não compensa.",
+        "O que também é dinheiro: bônus, PLR, vale refeição e alimentação, plano de saúde com quem depende de você, home office, ajuda de custo, horário de plantão, folga compensatória, curso pago e certificação paga. Em suporte, o adicional de plantão e sobreaviso pode pesar mais que o fixo.",
+        "Se a oferta vier abaixo: agradeça, diga o número que fecha e o que você traz. Se não houver espaço no fixo, peça por escrito revisão em seis meses ou certificação paga."
+      ],
+      "fontes": [
+        {
+          "titulo": "Robert Half, Guia Salarial 2027, tecnologia",
+          "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"
+        }
+      ],
+      "confirmar": [
+        "Benefício e bônus variam por empresa. Peça a descrição do pacote por escrito antes de comparar duas ofertas.",
+        "O valor do guia é média; oferta acima ou abaixo não é erro, é posição da empresa no mercado."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "clt-ou-pj",
+      "titulo": "CLT ou PJ: como comparar de verdade",
+      "tema": [
+        "salario",
+        "pj",
+        "clt",
+        "contrato",
+        "mercado"
+      ],
+      "resumo": "Para trocar CLT por PJ sem perder dinheiro, o valor mensal precisa cobrir o que a CLT paga por fora: férias, 13º, FGTS, INSS e os dias parados.",
+      "texto": [
+        "O que a CLT paga além do salário: 13º, férias de 30 dias com um terço a mais, FGTS de 8% ao mês, INSS e, conforme a empresa, benefícios. Em PJ, tudo isso sai do seu bolso.",
+        "Conta rápida de comparação: multiplique o salário CLT por 13,33 (13º e férias com o terço) e some cerca de 8% de FGTS. O resultado é o custo anual do seu trabalho na CLT. Divida por 12 para ter o mensal equivalente em PJ, antes de contabilizar imposto, contador e dias sem contrato.",
+        "Regra de bolso usada no mercado: PJ entre 1,3 e 1,5 vezes o valor CLT para ficar no zero a zero. Abaixo de 1,3 quase sempre é perda.",
+        "O que também pesa e não aparece na conta: estabilidade, aviso prévio, seguro-desemprego, acesso a crédito com juros menor, e o custo de virar empresa (contador, emissão de nota, imposto).",
+        "Quando PJ faz sentido: contrato longo com escopo claro, valor bem acima do equivalente CLT, e você já com reserva para dois ou três meses sem projeto.",
+        "Cuidado com PJ em vaga que na prática é emprego: horário fixo, subordinação e exclusividade são sinais de vínculo. Isso é risco trabalhista para os dois lados e vale conversar com quem entende antes de aceitar."
+      ],
+      "fontes": [],
+      "confirmar": [
+        "Alíquota de imposto do PJ depende do regime e do faturamento. Confirme com contador antes de fechar a conta.",
+        "Os 1,3 a 1,5 são regra de bolso, não cálculo oficial. Cada caso muda com benefício e tempo de casa."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "tendencias-ti",
+      "titulo": "Tendências de TI: como separar movimento real de hype",
+      "tema": [
+        "tendencias",
+        "mercado",
+        "ia",
+        "cloud",
+        "carreira",
+        "futuro"
+      ],
+      "resumo": "A leitura de mercado mais recente aponta demanda forte em IA, dados, BI e segurança, com empresas flexibilizando salário em cargos críticos. O resto, desconfie de quem promete prazo.",
+      "texto": [
+        "O que o Guia Salarial 2027 da Robert Half, publicado agora, diz sobre tecnologia no Brasil: a demanda cresce com a ampliação de uso de inteligência artificial, análise de dados, business intelligence e segurança, e algumas empresas vêm ajustando a estratégia de remuneração e a flexibilidade para negociar salário em cargos críticos. É leitura de uma consultoria de recrutamento, com base nas contratações que ela fez, então vale como sinal, não como censo.",
+        "Critério para separar tendência real de promessa, aplicável a qualquer tecnologia:",
+        "- **Tem vaga aberta pagando?** Se aparece em anúncio com faixa e responsabilidade clara, é real.",
+        "- **Tem ferramenta madura e documentação?** Se só existe em demo de conferência, ainda é aposta.",
+        "- **Tem tempo de mercado?** Duas ou três edições seguidas de guia salarial citando a mesma competência é sinal mais forte que manchete de uma semana.",
+        "- **Alguém já errou caro com isso?** Tecnologia que já causou incidente em produção tem mercado de quem sabe consertar.",
+        "O que está consolidado na operação hoje: nuvem em boa parte das empresas, observabilidade como disciplina, automação de tarefa repetitiva e uso de IA para triagem e resumo de atendimento. O que ainda é aposta para a maioria: substituir o analista por agente autônomo em incidente crítico.",
+        "Conselho prático: escolha uma tendência e um fundamento. Tendência sem fundamento (só ferramenta) envelhece rápido; fundamento sem tendência (só teoria) não abre vaga."
+      ],
+      "fontes": [
+        {
+          "titulo": "Robert Half, Guia Salarial 2027, tecnologia",
+          "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"
+        }
+      ],
+      "confirmar": [
+        "Tendência de consultoria olha o que ela contrata, não o mercado inteiro. Cruze com anúncios reais da sua cidade antes de decidir estudar algo por causa dela."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "ia-no-suporte",
+      "titulo": "IA no suporte: o que muda de verdade no trabalho",
+      "tema": [
+        "ia",
+        "suporte",
+        "tendencias",
+        "mercado",
+        "futuro",
+        "automacao"
+      ],
+      "resumo": "IA já tira trabalho repetitivo de triagem, resumo e busca de procedimento. Não tira a responsabilidade de decidir em incidente, e é aí que o analista vale mais.",
+      "texto": [
+        "O que a IA já faz bem em suporte, hoje, em produção: classificar e priorizar chamado, resumir thread longa de incidente, sugerir procedimento parecido com o do histórico, gerar a primeira versão de postmortem e responder dúvida repetida de usuário.",
+        "O que ela ainda faz mal: decidir com informação incompleta, assumir risco em sistema crítico, perceber que o problema é político e não técnico, e dizer 'não sei' na hora certa. Modelo de linguagem inventa com convicção, o que em produção é pior que silêncio.",
+        "O que isso muda para quem trabalha com suporte:",
+        "- Cai o volume de chamado trivial, sobe a exigência de quem atende o chamado difícil.",
+        "- Saber operar ferramenta de IA passa a ser diferencial, do mesmo jeito que saber SQL foi um dia.",
+        "- Documentação boa vira ativo: é o que alimenta a busca e o modelo. Quem escreve procedimento claro ganha espaço.",
+        "- Verificação vira a habilidade central. Conferir o que a ferramenta respondeu é o trabalho.",
+        "Como se posicionar sem cair em moda: aprenda a usar uma ferramenta de IA no seu fluxo real (resumir incidente, escrever consulta, revisar script) e saiba explicar o que você conferiu antes de confiar. Isso vale mais que curso de prompt."
+      ],
+      "fontes": [
+        {
+          "titulo": "Robert Half, Guia Salarial 2027, tecnologia (demanda por IA e dados)",
+          "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"
+        }
+      ],
+      "confirmar": [
+        "Ferramenta de IA muda rápido. O que vale hoje pode mudar em seis meses; o critério de verificação não muda."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "telecom-financeiro-sustentacao",
+      "titulo": "Sustentação em telecom e financeiro: o que o mercado pede",
+      "tema": [
+        "telecom",
+        "financeiro",
+        "billing",
+        "sustentacao",
+        "mercado",
+        "carreira"
+      ],
+      "resumo": "Nesses setores a vaga pede banco relacional, agendamento, sistema operacional e noção de SLA. O diferencial é entender o processo de negócio por trás do job.",
+      "texto": [
+        "O que aparece com força nos anúncios de sustentação em telecom e financeiro: Oracle e PL/SQL, Linux ou Unix, agendamento (Control-M e similares), integração por API e arquivo, ITIL para incidente e mudança, e leitura de log.",
+        "O que separa o candidato bom do mediano nesses setores:",
+        "- **Saber o que o job faz no negócio.** Em billing, um job de faturamento parado significa conta não emitida. Dizer isso na entrevista muda a conversa.",
+        "- **Respeitar janela.** Telecom e banco têm janela de fechamento e período proibido para mudança. Quem entende por que a janela existe trabalha melhor.",
+        "- **Saber o que é duplicidade.** Reprocessar sem conferir gera cobrança em dobro. É o tipo de erro que aparece no jornal.",
+        "- **Falar com fornecedor.** Boa parte dos sistemas é de terceiro, e abrir chamado com evidência é habilidade.",
+        "Onde estão as vagas: bancos, adquirentes, operadoras, empresas de meios de pagamento e as consultorias que atendem esses clientes. Costumam pagar acima da média do guia e pedir plantão ou sobreaviso.",
+        "Se você já trabalhou nisso, isso é ativo: nomeie o sistema (BSCS, por exemplo), o tipo de incidente e o volume que você sustentou. Recrutador de telecom reconhece na hora."
+      ],
+      "fontes": [
+        {
+          "titulo": "Robert Half, Guia Salarial 2027, tecnologia (faixas por cargo)",
+          "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"
+        }
+      ],
+      "confirmar": [
+        "Cada cliente tem stack própria. Confira no anúncio qual sistema de billing ou de core o time usa antes de citar o seu."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "ingles-para-ti",
+      "titulo": "Inglês para TI: o mínimo que abre vaga",
+      "tema": [
+        "ingles",
+        "carreira",
+        "estudo",
+        "vaga",
+        "idioma"
+      ],
+      "resumo": "Leitura técnica resolve a maior parte do dia a dia; conversação em reunião é o que separa quem entra de quem fica em vaga remota internacional.",
+      "texto": [
+        "Três níveis úteis, na prática:",
+        "- **Leitura**: entender documentação, mensagem de erro, changelog e thread de fornecedor. É o mínimo para trabalhar em multinacional no Brasil. Dá para chegar com estudo dirigido de seis a doze meses.",
+        "- **Escrita**: escrever chamado e e-mail claro, com sintoma, horário, evidência e pedido. Erro de gramática não atrapalha; falta de estrutura atrapalha.",
+        "- **Conversação**: reunião de incidente, call com fornecedor, entrevista. É o que trava promoção e vaga remota para fora.",
+        "Como treinar sem curso caro: leia a documentação oficial da tecnologia que você já usa (Oracle, Linux, AWS) em inglês, escreva o resumo em português e depois em inglês. Uma página por dia. Para falar, grave você explicando um incidente em dois minutos, ouça e repita.",
+        "Vocabulário que rende mais em suporte: severity, outage, workaround, root cause, rollback, on-call, handover, backlog, deadline, escalation. São as palavras que aparecem em toda call.",
+        "Se a vaga é remota para empresa de fora, o teste prático costuma ser conversação, não certificado. Vale mais uma call de trinta minutos por semana que um curso de duzentas horas."
+      ],
+      "fontes": [],
+      "confirmar": [
+        "Cada empresa mede inglês de um jeito. Pergunte no processo se a entrevista técnica é em inglês."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "plantao-sobreaviso",
+      "titulo": "Plantão e sobreaviso em suporte: como funciona e o que cobrar",
+      "tema": [
+        "plantao",
+        "sobreaviso",
+        "on-call",
+        "suporte",
+        "escala",
+        "salario"
+      ],
+      "resumo": "Plantão é ficar de prontidão fora do horário; sobreaviso é essa prontidão, e o acionamento é hora trabalhada. Combine regra de acionamento, janela e compensação antes de aceitar.",
+      "texto": [
+        "As três coisas que costumam ser confundidas:",
+        "- **Sobreaviso**: você não trabalha, mas precisa estar disponível e responder se chamarem.",
+        "- **Acionamento**: quando o chamado chega e você trabalha de fato. Em geral conta como hora trabalhada, com adicional previsto em lei ou em acordo.",
+        "- **Plantão presencial ou de turno**: você está trabalhando, em escala. É o caso de operação 24x7, com escala 5x2, 6x1 ou 12x36.",
+        "O que perguntar antes de aceitar a vaga ou a escala:",
+        "- Com que frequência há acionamento? Um por mês e dez por noite são trabalhos diferentes.",
+        "- Qual o tempo máximo para responder? Cinco minutos muda sua vida, uma hora não.",
+        "- O acionamento é pago como hora extra, banco de horas ou folga?",
+        "- Existe janela de descanso depois de acionamento de madrugada?",
+        "- Quantas pessoas dividem a escala? Escala de duas pessoas vira plantão toda semana.",
+        "Sobre a lei: a CLT trata de sobreaviso e de trabalho em regime de prontidão, e convenção coletiva da categoria costuma definir o valor. O percentual e a forma de pagamento mudam por acordo, então confirme na convenção da sua categoria ou com o sindicato antes de assumir um número.",
+        "Na entrevista, perguntar sobre plantão mostra maturidade, não medo de trabalho. Quem pergunta a regra costuma ser quem já carregou plantão."
+      ],
+      "fontes": [],
+      "confirmar": [
+        "Valor e regra de sobreaviso vêm de convenção coletiva e de acordo interno. Confirme com o RH e com o sindicato da categoria antes de aceitar.",
+        "Escala muda com o tamanho do time. Pergunte quantas pessoas estão na rodada hoje."
+      ],
+      "atualizado_em": "2026-12"
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "area": "carreira",
+  "entradas": [
+    {
+      "id": "trilha-suporte-n1-n3",
+      "titulo": "De N1 a N3: o que muda em cada nível de suporte",
+      "tema": [
+        "carreira",
+        "suporte",
+        "sustentacao",
+        "niveis",
+        "promocao"
+      ],
+      "resumo": "O que separa um nível do outro não é atender mais chamado, é resolver o que o nível anterior não resolve e deixar registrado o porquê.",
+      "texto": [
+        "- **N1** atende o usuário, resolve o que tem procedimento pronto e escala o resto com informação: o que quebrou, desde quando, quem é afetado, o que já foi tentado.",
+        "- **N2** investiga o sistema. Lê log, roda consulta, entende a integração, identifica se o problema é dado, configuração ou código e devolve com evidência.",
+        "- **N3** mexe na causa. Corrige código ou configuração, trata o recorrente, escreve o procedimento que o N2 vai seguir na próxima vez e conversa com desenvolvimento, fornecedor e infraestrutura.",
+        "O que faz a promoção acontecer, na prática:",
+        "- Reduzir volume no nível de cima. Quem resolve o repetitivo sobe, quem só escala continua onde está.",
+        "- Documentar. O procedimento que você escreveu é a prova de que você entendeu o problema, não só passou por ele.",
+        "- Saber o impacto no negócio. Dizer 'o faturamento de ontem não fechou' vale mais que 'o job deu erro'.",
+        "- Assumir incidente sozinho, com comunicação clara de status e prazo.",
+        "Um caminho comum em sustentação: 1 a 2 anos no N1, 2 a 3 no N2, e do N3 para especialista, coordenação ou uma área vizinha (cloud, dados, DevOps). O prazo varia com a empresa e com o quanto você documenta."
+      ],
+      "fontes": [
+        {
+          "titulo": "Robert Half, Guia Salarial 2027, tecnologia (níveis e faixas)",
+          "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"
+        }
+      ],
+      "confirmar": [
+        "Seu plano de carreira interno pode ter nomes e critérios diferentes dos de mercado. Vale perguntar ao gestor qual é o critério formal da empresa.",
+        "O prazo de cada nível é referência, não regra. Empresa pequena costuma acelerar, empresa grande costuma ter etapa formal."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "curriculo-sustentacao",
+      "titulo": "Currículo para suporte e sustentação: o que o recrutador procura",
+      "tema": [
+        "curriculo",
+        "carreira",
+        "vaga",
+        "candidatura",
+        "entrevista"
+      ],
+      "resumo": "Uma página, tecnologia no topo e cada experiência com o que você resolveu, não com a lista de atividades do cargo.",
+      "texto": [
+        "O recrutador de suporte procura três coisas: tecnologia que ele reconhece, ambiente parecido com o da vaga e sinal de que você aguenta produção.",
+        "Ordem que funciona:",
+        "1. Nome, cidade, telefone, e-mail, LinkedIn e GitHub. Nada de foto, CPF, estado civil ou endereço completo.",
+        "2. Resumo de três linhas: tempo de área, tipo de sistema que você sustentou e stack principal.",
+        "3. Competências em lista curta, separadas por grupo (banco, sistema operacional, agendamento, ITIL, linguagem). Só o que você aceitaria responder numa entrevista.",
+        "4. Experiência com bullets de resultado. Modelo: verbo, o que fez, com que tecnologia, com que efeito.",
+        "Exemplo fraco: 'Responsável por monitoração de jobs.'",
+        "Exemplo forte: 'Sustentei 1.200 jobs diários em Control-M; reduzi falhas repetidas em 30% documentando a causa e ajustando a ordem de execução.'",
+        "5. Formação e certificações no fim, com ano.",
+        "Ajustes que mudam a taxa de retorno: usar a palavra que está no anúncio (se a vaga diz 'sustentação', não escreva só 'suporte'), manter em PDF com nome legível, e mandar uma versão por tipo de vaga em vez de uma para tudo.",
+        "Nunca invente tecnologia. A primeira pergunta técnica derruba, e a vaga é pequena."
+      ],
+      "fontes": [
+        {
+          "titulo": "Robert Half, Guia Salarial 2027, tecnologia (competências em demanda)",
+          "url": "https://www.roberthalf.com/br/pt/insights/guia-salarial/tecnologia"
+        }
+      ],
+      "confirmar": [
+        "Cada vaga tem palavra-chave própria. Leia o anúncio e repita os termos técnicos que você realmente domina."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "linkedin-recrutador",
+      "titulo": "LinkedIn que aparece na busca do recrutador",
+      "tema": [
+        "linkedin",
+        "carreira",
+        "vaga",
+        "candidatura",
+        "marca"
+      ],
+      "resumo": "Recrutador busca por cargo e tecnologia, não por adjetivo. O título e as competências precisam ter as palavras que ele digita.",
+      "texto": [
+        "O que pesa na busca do recrutador:",
+        "- **Título** com o cargo que você quer e a stack. Exemplo: 'Analista de Sistemas Sênior | Sustentação e Incidentes L3 | Oracle SQL, Linux, Control-M'. Adjetivo como 'apaixonado por tecnologia' não é buscado por ninguém.",
+        "- **Seção Sobre** em primeira pessoa, três parágrafos curtos: o que você sustenta, um resultado concreto com número, e o que você quer agora.",
+        "- **Competências** preenchidas com os nomes exatos (PL/SQL, Control-M, ITIL, Linux, Oracle Database). A ordem importa: as três primeiras aparecem no perfil.",
+        "- **Experiência** com o mesmo bullet de resultado do currículo, não com a descrição do cargo copiada da intranet.",
+        "- **Aberto a oportunidades** ligado, com os cargos e a cidade certos.",
+        "Rotina que funciona: 15 minutos por dia comentando em post de gente da área e uma mensagem por semana para recrutador que publicou vaga compatível. Perfil parado não aparece.",
+        "Cuidado com o excesso: perfil com 40 competências parece que não tem nenhuma. Dez bem escolhidas valem mais."
+      ],
+      "fontes": [
+        {
+          "titulo": "Perfil público usado como referência de estrutura",
+          "url": "https://www.linkedin.com/in/andersontsoares/"
+        }
+      ],
+      "confirmar": [
+        "O que aparece na busca muda com o plano e com as configurações de privacidade. Confira o seu perfil aberto numa janela anônima."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "entrevista-comportamental",
+      "titulo": "Perguntas comportamentais: o método STAR sem decorar resposta",
+      "tema": [
+        "entrevista",
+        "carreira",
+        "comportamental",
+        "star"
+      ],
+      "resumo": "Situação, tarefa, ação e resultado, em quatro frases. O que convence é o detalhe da sua ação, não a conclusão.",
+      "texto": [
+        "Para preparar a entrevista, escolha quatro casos seus (um de conflito, um de erro, um de prazo apertado, um de coisa que aprendeu sozinho) e treine em voz alta, cronometrado.",
+        "As perguntas que mais aparecem: fale de um conflito com colega, de um erro que você cometeu, de um prazo que não deu, de algo que você aprendeu sozinho, por que está saindo da empresa atual.",
+        "Formato STAR, curto:",
+        "- **S**ituação: uma frase de contexto.",
+        "- **T**arefa: o que era esperado de você.",
+        "- **A**ção: o que **você** fez, em primeira pessoa. É a parte que decide.",
+        "- **R**esultado: o que mudou, com número quando tiver.",
+        "Armadilhas comuns:",
+        "- Falar 'nós' o tempo todo e o entrevistador não descobrir o que você fez.",
+        "- Escolher caso em que você foi herói solitário. Trabalho de suporte é time.",
+        "- Falar mal de chefe ou colega. Mesmo com razão, soa risco.",
+        "- Dizer que não tem defeito. Diga um real e o que você faz para contornar.",
+        "Sobre sair da empresa atual: fale do que você busca, não do que você foge. 'Quero trabalhar com cloud, e aqui não tem essa frente' funciona; 'meu gestor é ruim' não.",
+        "Leve duas perguntas suas. Uma sobre o time e o plantão, outra sobre como o time mede sucesso. Quem pergunta mostra que pensou no trabalho."
+      ],
+      "fontes": [],
+      "confirmar": [
+        "Cada empresa valoriza um comportamento diferente. Se o anúncio fala de autonomia, escolha caso de autonomia; se fala de time, caso de time."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "portfolio-para-recrutador",
+      "titulo": "Projeto de portfólio que conta a seu favor",
+      "tema": [
+        "portfolio",
+        "github",
+        "carreira",
+        "projeto",
+        "candidatura"
+      ],
+      "resumo": "Um projeto pequeno que roda em um comando e tem README que explica o problema vale mais que cinco repositórios pela metade.",
+      "texto": [
+        "O recrutador técnico abre o repositório por 30 segundos. O que ele olha, nesta ordem: nome e descrição, README, se roda fácil, e se o código tem cara de coisa real.",
+        "Checklist do que faz diferença:",
+        "- **Problema claro na primeira linha do README.** 'Lê log de incidente e aponta a causa provável' diz mais que 'projeto em Python'.",
+        "- **Roda em um comando**, sem instalar dez coisas. Se precisar de chave de API, o projeto tem que funcionar sem ela também.",
+        "- **Exemplo de saída no README.** Quem não vai rodar, lê a saída e entende o valor.",
+        "- **Testes.** Mesmo poucos. Mostram que você pensa em verificação, e isso é o trabalho de sustentação.",
+        "- **Dados fictícios.** Nunca log, print ou base de cliente real.",
+        "- **Limites declarados.** Dizer o que o projeto não faz é sinal de maturidade, não de fraqueza.",
+        "- **Commits com mensagem que explica.** Não precisa ser obra de arte, precisa dar para ler.",
+        "Um projeto bem acabado na área em que você quer trabalhar rende mais que dez tutoriais copiados. Se o seu trabalho é sustentação, um projeto sobre log, monitoração, automação ou atendimento conversa direto com a vaga."
+      ],
+      "fontes": [
+        {
+          "titulo": "analisador-de-logs: exemplo de projeto com README orientado a problema",
+          "url": "https://github.com/Asoares10/analisador-de-logs"
+        }
+      ],
+      "confirmar": [
+        "Antes de publicar, abra o README numa aba anônima e veja se ele se explica sem você falar nada."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "primeira-vaga-ti",
+      "titulo": "Primeira vaga em TI sem experiência",
+      "tema": [
+        "carreira",
+        "junior",
+        "primeira-vaga",
+        "estagio",
+        "suporte"
+      ],
+      "resumo": "A porta de entrada mais realista é suporte e service desk, e o que abre a vaga é saber demonstrar método, não ter diploma de nome.",
+      "texto": [
+        "Onde estão as vagas de entrada: service desk, suporte N1, field service, monitoração (NOC), operação de agendamento. São funções com procedimento, o que combina com quem ainda não tem repertório técnico amplo.",
+        "O que dá para fazer antes de ser chamado:",
+        "- Curso técnico ou tecnólogo em andamento já conta como formação em TI em muitas vagas.",
+        "- Uma certificação de entrada, escolhida por peso na vaga que você quer. Para infraestrutura, fundamentos de Linux e de nuvem; para atendimento, ITIL 4 Foundation.",
+        "- Um projeto pequeno publicado: script que organiza arquivo, planilha que vira relatório, análise de log. Serve para mostrar que você fez, não só assistiu.",
+        "- Inglês de leitura técnica. Documentação é quase toda em inglês.",
+        "Como compensar a falta de experiência na entrevista: contar o que você fez em laboratório e em projeto próprio com o mesmo método de incidente. E deixar claro que você sabe pedir ajuda na hora certa, que é o que a operação precisa de um júnior.",
+        "Faixa de referência para júnior em São Paulo, no guia da Robert Half: 25º percentil R$ 3.550, mediana R$ 4.700, 75º R$ 6.000 para Analista de Suporte Júnior."
+      ],
+      "fontes": [
+        {
+          "titulo": "Robert Half, salário de Analista de Suporte Júnior em São Paulo",
+          "url": "https://www.roberthalf.com/br/pt/vagas-detalhes/analista-de-suporte-junior/sao-paulo"
+        }
+      ],
+      "confirmar": [
+        "A faixa é média do guia, não promessa de oferta. Confira a vaga específica e a cidade.",
+        "Requisito de formação muda por empresa. Leia o anúncio antes de assumir que precisa de faculdade concluída."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "faculdade-ou-certificacao",
+      "titulo": "Faculdade ou certificação: o que abre vaga em TI",
+      "tema": [
+        "faculdade",
+        "certificacao",
+        "estudo",
+        "carreira",
+        "diploma",
+        "formacao"
+      ],
+      "resumo": "Faculdade abre porta em vaga que exige diploma e ajuda em concurso; certificação e projeto abrem a entrevista técnica. Na prática, você precisa das duas coisas em graus diferentes.",
+      "texto": [
+        "Onde a faculdade pesa de verdade: vaga de banco, empresa pública, concurso, programa de estágio e trainee, e promoção para cargo de gestão. Muita vaga privada de suporte trocou 'superior completo' por 'superior cursando ou experiência equivalente'.",
+        "Onde a certificação pesa: filtro de currículo em vaga que cita a tecnologia, e prova de base em entrevista técnica. Ela não substitui experiência, mas faz o recrutador parar no seu currículo.",
+        "O que decide de verdade na entrevista: projeto que você fez e sabe explicar. É o que a faculdade e a certificação tentam prever.",
+        "Ordem que costuma funcionar para quem está no suporte:",
+        "1. Se você não tem diploma e a vaga que quer exige, comece um tecnólogo na área (mais curto que bacharelado) e não pare no meio.",
+        "2. Em paralelo, uma certificação de entrada que apareça nos anúncios da vaga que você quer.",
+        "3. Um projeto publicado por ano, pequeno e terminado.",
+        "4. Curso livre para tapar buraco específico, não para substituir formação.",
+        "Se o tempo é curto, priorize o que é exigido na vaga. Diploma que a vaga não pede pode esperar; requisito que a vaga pede não pode."
+      ],
+      "fontes": [],
+      "confirmar": [
+        "Requisito de formação muda por empresa. Leia o anúncio: se diz 'superior completo', é filtro; se diz 'desejável', é desempate."
+      ],
+      "atualizado_em": "2026-12"
+    }
+  ]
+}

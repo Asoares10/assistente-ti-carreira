@@ -1,0 +1,324 @@
+{
+  "area": "tecnico",
+  "entradas": [
+    {
+      "id": "certificacoes-suporte",
+      "titulo": "Certificações que pesam em suporte e sustentação",
+      "tema": [
+        "certificacao",
+        "estudo",
+        "carreira",
+        "itil",
+        "oracle",
+        "linux",
+        "cloud"
+      ],
+      "resumo": "Escolha pela vaga que você quer, não pela lista mais bonita: ITIL para atendimento, Oracle SQL para banco, LPIC-1 para Linux, fundamentos de nuvem para infraestrutura.",
+      "texto": [
+        "As que aparecem em anúncio de suporte e sustentação, com o emissor:",
+        "- **ITIL 4 Foundation** (PeopleCert): vocabulário de incidente, problema, mudança e SLA. É a que mais aparece em service desk e ajuda na entrevista, mesmo sem exigência formal.",
+        "- **Oracle Database SQL, exame 1Z0-071** (Oracle University): dá a certificação Oracle Database SQL Certified Associate. Peso alto em vaga que pede PL/SQL.",
+        "- **LPIC-1** (Linux Professional Institute): dois exames, 101-500 e 102-500, 90 minutos e 60 questões cada, sem pré-requisito. É a certificação de Linux mais reconhecida em infraestrutura.",
+        "- **AWS Certified** e **Microsoft Azure** (fundamentos e associado): a de fundamentos vale como vocabulário de nuvem; a associada já pede prática. Nas certificações Microsoft de associado, especialista e especialidade, a renovação é anual, gratuita e feita por avaliação online; as de fundamentos não expiram.",
+        "- **CKA, Certified Kubernetes Administrator** (Linux Foundation): só faz sentido se contêiner já está no seu dia a dia. O site cobrava US$ 445 só o exame em dezembro de 2026, com 12 meses para agendar e duas tentativas.",
+        "- **Control-M** (BMC): treinamento oficial costuma ser pago e caro; em muita empresa o acesso vem pelo cliente. Vale aprender a ferramenta no trabalho antes de investir.",
+        "Critério de escolha: pegue as cinco últimas vagas que você quis e conte qual certificação aparece em três delas. Essa vem primeiro. Uma certificação concluída vale mais que três começadas."
+      ],
+      "fontes": [
+        {
+          "titulo": "ITIL 4 Foundation, PeopleCert",
+          "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-foundation-2565"
+        },
+        {
+          "titulo": "Oracle Database SQL, exame 1Z0-071",
+          "url": "https://education.oracle.com/oracle-database-sql/pexam_1Z0-071"
+        },
+        {
+          "titulo": "LPIC-1, Linux Professional Institute",
+          "url": "https://www.lpi.org/our-certifications/lpic-1-overview/"
+        },
+        {
+          "titulo": "Renovação de certificação Microsoft",
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification"
+        },
+        {
+          "titulo": "Certified Kubernetes Administrator, Linux Foundation",
+          "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/"
+        }
+      ],
+      "confirmar": [
+        "Preço, validade e idioma mudam. Confira no site do emissor antes de comprar voucher.",
+        "Certificação não substitui experiência na entrevista técnica. Ela abre a porta, não passa na conversa."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "oracle-sql-plsql",
+      "titulo": "Oracle SQL e PL/SQL: por onde estudar e o que praticar",
+      "tema": [
+        "oracle",
+        "sql",
+        "plsql",
+        "banco",
+        "estudo",
+        "sustentacao"
+      ],
+      "resumo": "Para sustentação, o que rende é consulta de diagnóstico: juntar tabela, achar transação travada, ver plano de execução e ler procedure de negócio.",
+      "texto": [
+        "Sequência que funciona, do básico ao que a vaga pede:",
+        "1. **Consulta**: SELECT com JOIN, GROUP BY, subconsulta, função de janela. É o que você usa todo dia para provar o que aconteceu.",
+        "2. **Diagnóstico**: ver sessão ativa e bloqueio (`v$session`, `v$lock`), achar SQL que está demorando (`v$sql`), ler plano de execução com `EXPLAIN PLAN`.",
+        "3. **Objeto**: entender índice, constraint, sinônimo, partição. Saber quando o índice atrapalha é pergunta clássica de entrevista.",
+        "4. **PL/SQL**: procedure, function, trigger, tratamento de exceção, cursor. Para sustentação, o objetivo é ler e entender, não escrever do zero.",
+        "Como praticar sem licença paga: use Oracle Database Free em contêiner ou uma instância de estudo na nuvem, crie tabela pequena com dado fictício e reproduza um caso de bloqueio e um de consulta lenta. Isso vira história de entrevista.",
+        "A certificação correspondente é o exame 1Z0-071 (Oracle Database SQL Certified Associate). Ela cobre SQL, não PL/SQL avançado; para PL/SQL o estudo é por conta.",
+        "Erro comum: decorar sintaxe e nunca rodar. Em banco, quem já viu o erro na tela aprende mais rápido que quem leu capítulo."
+      ],
+      "fontes": [
+        {
+          "titulo": "Oracle Database SQL, exame 1Z0-071",
+          "url": "https://education.oracle.com/oracle-database-sql/pexam_1Z0-071"
+        }
+      ],
+      "confirmar": [
+        "A versão do Oracle muda entre clientes. Confirme no anúncio se é 11g, 12c, 19c ou 23ai, porque nome de view e recurso muda."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "linux-shell-sustentacao",
+      "titulo": "Linux e shell para quem sustenta sistema em produção",
+      "tema": [
+        "linux",
+        "shell",
+        "unix",
+        "sustentacao",
+        "infraestrutura",
+        "estudo"
+      ],
+      "resumo": "O que a vaga cobra é achar processo, ver recurso, ler log e automatizar a tarefa repetida. Não é administrar servidor do zero.",
+      "texto": [
+        "Comandos que aparecem em quase todo incidente:",
+        "- Processo e recurso: `ps`, `top`, `free`, `df -h`, `du -sh`, `lsof`, `uptime`.",
+        "- Log: `tail -f`, `grep`, `zgrep`, `awk`, `sed`, `journalctl`, `dmesg`.",
+        "- Rede: `ss -lntp`, `netstat`, `curl -v`, `ping`, `traceroute`, `telnet` para testar porta.",
+        "- Arquivo e permissão: `find`, `chmod`, `chown`, `tar`, `scp`, `rsync`.",
+        "- Agendamento: `crontab -l`, `at`, e o agendador da empresa quando não é cron.",
+        "O que separa quem sabe de quem decorou: saber combinar. `grep ERROR arquivo.log | awk '{print $5}' | sort | uniq -c | sort -rn | head` responde 'qual erro mais aparece' em uma linha.",
+        "Script de sustentação que vale escrever: verificação de espaço em disco que avisa antes de encher, coleta de evidência de incidente (processo, conexão, últimas linhas de log, uso de memória) num arquivo só, e reprocessamento com conferência antes e depois.",
+        "Para certificar, LPIC-1 é a porta de entrada reconhecida: dois exames, sem pré-requisito, com objetivo publicado no site do LPI."
+      ],
+      "fontes": [
+        {
+          "titulo": "LPIC-1, Linux Professional Institute",
+          "url": "https://www.lpi.org/our-certifications/lpic-1-overview/"
+        }
+      ],
+      "confirmar": [
+        "Distribuição muda comando (RHEL, Debian, SUSE, AIX). Confirme qual o cliente usa antes de responder na entrevista."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "control-m-agendamento",
+      "titulo": "Agendamento com Control-M: o que saber",
+      "tema": [
+        "control-m",
+        "agendamento",
+        "job",
+        "sustentacao",
+        "infraestrutura"
+      ],
+      "resumo": "O trabalho não é apertar botão de rodar job: é entender dependência, janela e o que acontece quando o job falha no meio do fluxo.",
+      "texto": [
+        "Conceitos que a entrevista cobra:",
+        "- **Job, folder e fluxo**: o que é cada um e como a dependência entre eles é declarada (condição de entrada e de saída).",
+        "- **Ordem e paralelismo**: dois jobs que não podem rodar juntos, e como isso é garantido.",
+        "- **Janela de execução**: horário em que o fluxo tem de terminar, e o que acontece quando passa.",
+        "- **Rerun**: rodar de novo sem duplicar dado. É a pergunta que mais separa candidato.",
+        "- **Alerta e escalação**: quem é avisado, em quanto tempo, e o que fazer se ninguém responder.",
+        "O que faz diferença no dia a dia: antes de dar rerun, saber se o job escreve, atualiza ou apaga; saber se existe chave de controle para conferir o que já entrou; e saber qual job a jusante depende dele.",
+        "Como estudar sem licença: a BMC publica documentação e o produto é vendido como SaaS ou on-premises. Muita gente aprende dentro do cliente. Se a vaga pede Control-M e você não tem acesso, aprenda os conceitos de orquestração de fluxo (dependência, SLA, rerun idempotente), que transferem para qualquer agendador, e diga isso na entrevista."
+      ],
+      "fontes": [
+        {
+          "titulo": "BMC Control-M, página oficial do produto",
+          "url": "https://www.bmc.com/it-solutions/control-m.html"
+        }
+      ],
+      "confirmar": [
+        "Cada cliente organiza os folders do seu jeito. O que se aprende é o conceito, não a tela específica."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "observabilidade-logs",
+      "titulo": "Log, métrica e trace: como investigar incidente sem se perder",
+      "tema": [
+        "observabilidade",
+        "log",
+        "incidente",
+        "sustentacao",
+        "monitoracao",
+        "diagnostico"
+      ],
+      "resumo": "Comece pelo horário do primeiro erro, separe causa de consequência e confirme com uma segunda fonte antes de concluir.",
+      "texto": [
+        "Ordem de investigação que funciona:",
+        "1. **Delimite o tempo**: quando começou, quando piorou. Sem janela, log de milhão de linhas não se lê.",
+        "2. **Ache o primeiro sinal**, não o mais barulhento. O erro que se repete 500 vezes costuma ser consequência de um aviso que apareceu uma vez.",
+        "3. **Agrupe**: conte mensagem parecida em vez de ler uma a uma. Mensagem repetida com id diferente é a mesma assinatura.",
+        "4. **Cruze com outra fonte**: métrica de CPU, fila, banco, latência do fornecedor. Uma fonte só engana.",
+        "5. **Registre a evidência** com horário e trecho. Quem reporta incidente sem evidência volta a investigar.",
+        "As três fontes, para não confundir: log é evento com detalhe, métrica é número ao longo do tempo, trace é o caminho de uma requisição entre serviços. Para responder 'por que falhou', log; 'quando piorou', métrica; 'onde travou', trace.",
+        "Cuidado clássico: correlação não é causa. Dois eventos no mesmo minuto podem ser ambos consequência de um terceiro. Antes de fechar a causa, pergunte o que mais mudou naquele horário: deploy, job, configuração, rede."
+      ],
+      "fontes": [],
+      "confirmar": [
+        "Ferramenta muda por empresa (Elastic, Splunk, Grafana, Datadog, Zabbix). O método é o mesmo; a consulta muda."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "cloud-para-sustentacao",
+      "titulo": "Cloud para quem vem de sustentação: o que estudar primeiro",
+      "tema": [
+        "cloud",
+        "aws",
+        "azure",
+        "carreira",
+        "estudo",
+        "infraestrutura"
+      ],
+      "resumo": "Aprenda primeiro o que muda no seu trabalho: identidade, rede, log e custo. Serviço novo se aprende depois, e rápido.",
+      "texto": [
+        "Ordem que rende para quem já sustenta sistema:",
+        "1. **Identidade e permissão**: usuário, papel, política. A maior parte dos incidentes de nuvem é permissão negada ou credencial vencida.",
+        "2. **Rede**: VPC ou VNet, sub-rede, rota, grupo de segurança, firewall. Se você já sabia testar porta em servidor, aqui é o mesmo raciocínio com outro nome.",
+        "3. **Log e monitoração**: onde fica o log do serviço, como consultar, como criar alerta. Sem isso você fica cego.",
+        "4. **Custo**: entender o que gera cobrança. Em nuvem, custo é parte da sustentação.",
+        "5. **Um serviço de computação e um de banco**: instância, contêiner, banco gerenciado. Só depois disso vale estudar o catálogo inteiro.",
+        "Certificação de fundamentos (AWS Certified Cloud Practitioner ou Microsoft Azure Fundamentals) serve para dar vocabulário, e nas certificações Microsoft de fundamentos não há expiração. A associada já pede prática e, nas certificações Microsoft de associado, a renovação é anual e gratuita por avaliação online.",
+        "Como praticar sem gastar: camada gratuita dos provedores, contêiner local simulando serviço, e um projeto pequeno de verdade (subir uma API com banco e log). Projeto publicado vale mais que certificado sem uso.",
+        "Erro comum: começar pelo serviço da moda. Comece pelo que você já sustenta no servidor e descubra como fica na nuvem."
+      ],
+      "fontes": [
+        {
+          "titulo": "AWS Certification, perguntas frequentes",
+          "url": "https://aws.amazon.com/certification/faqs/"
+        },
+        {
+          "titulo": "Renovação de certificação Microsoft",
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification"
+        },
+        {
+          "titulo": "Robert Half, Guia Salarial 2027 (faixa de Especialista de Cloud)",
+          "url": "https://www.roberthalf.com/br/pt/vagas-detalhes/analista-de-suporte-pleno/sao-paulo"
+        }
+      ],
+      "confirmar": [
+        "Camada gratuita e preço de exame mudam. Confira no site do provedor antes de planejar gasto.",
+        "Cada empresa usa um provedor. Se a vaga pede Azure, estudar Azure."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "devops-sre-transicao",
+      "titulo": "De sustentação para DevOps ou SRE: roteiro realista",
+      "tema": [
+        "devops",
+        "sre",
+        "carreira",
+        "cloud",
+        "automacao",
+        "transicao"
+      ],
+      "resumo": "Você já tem metade do caminho: entende produção e incidente. Falta automatizar, versionar e medir. Seis a doze meses de estudo dirigido cobrem o básico.",
+      "texto": [
+        "O que você já tem de sustentação e o SRE aproveita: leitura de log, diagnóstico de incidente, noção de SLA, sangue frio em produção.",
+        "O que falta, na ordem:",
+        "1. **Git de verdade**: branch, pull request, revisão. Não é opcional.",
+        "2. **Script e automação**: Python ou shell para tarefa repetida, com teste.",
+        "3. **Contêiner**: Docker, imagem, volume, rede. Depois orquestração (Kubernetes), se a vaga pedir.",
+        "4. **Pipeline**: integração e entrega contínua, nem que seja um GitHub Actions simples.",
+        "5. **Infraestrutura como código**: Terraform ou Ansible, aplicado a um projeto seu.",
+        "6. **Observabilidade**: métrica, alerta, painel, e o conceito de error budget.",
+        "Plano de 12 semanas, quatro horas por semana: quatro semanas de Git e script com projeto, quatro de contêiner, quatro de pipeline e infraestrutura como código no mesmo projeto. No fim você tem um repositório que mostra o caminho inteiro, não um certificado solto.",
+        "Sobre certificação: CKA pesa, mas cobra prática e custa US$ 445 só o exame no site da Linux Foundation em dezembro de 2026. Só vale quando contêiner já é rotina.",
+        "Como contar isso na entrevista: 'eu sustentava X, automatizei Y, reduzi Z'. Quem vem de operação tem história real, e isso é vantagem sobre quem só fez curso."
+      ],
+      "fontes": [
+        {
+          "titulo": "Certified Kubernetes Administrator, Linux Foundation",
+          "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/"
+        }
+      ],
+      "confirmar": [
+        "Vaga de DevOps varia muito entre empresa pequena (faz tudo) e grande (papel específico). Leia o anúncio antes de montar o plano."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "como-avaliar-curso",
+      "titulo": "Como avaliar um curso antes de pagar",
+      "tema": [
+        "curso",
+        "estudo",
+        "carreira",
+        "investimento",
+        "certificacao"
+      ],
+      "resumo": "Olhe ementa com nome de tecnologia, carga horária prática, projeto final e quem dá aula. Certificado bonito no fim não paga o curso.",
+      "texto": [
+        "Checklist, na ordem em que eu olharia:",
+        "1. **Ementa com nome do que se aprende.** 'Fundamentos de dados' não diz nada; 'SQL: JOIN, subconsulta, índice' diz.",
+        "2. **Proporção de prática.** Aula só de slide não forma. Procure laboratório, exercício e projeto.",
+        "3. **Projeto final publicável.** Se o curso termina com algo que você pode mostrar no GitHub, vale mais.",
+        "4. **Quem ensina.** Professor com experiência de operação explica o que dá errado; só teórico explica o que deveria funcionar.",
+        "5. **Preço comparado.** Compare com a alternativa gratuita: documentação oficial, curso do próprio fabricante, material aberto. Muitas vezes o pago vende só organização.",
+        "6. **Se prepara para certificação**, confira se o conteúdo cobre o objetivo oficial publicado pelo emissor. Curso que promete 'preparar para a certificação X' sem alinhar ao objetivo é aposta.",
+        "7. **Reclamação recorrente.** Leia avaliação de quem já terminou, não de quem acabou de comprar.",
+        "Sinais de alerta: promessa de salário, prazo garantido de emprego, 'mercado precisa de X mil profissionais', preço com contagem regressiva e depoimento só de quem acabou de entrar.",
+        "Regra prática: antes de pagar caro, faça a primeira semana de graça (documentação oficial ou curso introdutório). Se você não termina a primeira semana, não termina o curso."
+      ],
+      "fontes": [],
+      "confirmar": [
+        "Preço e promoção mudam toda semana. O critério de avaliação não muda; use ele antes do desconto."
+      ],
+      "atualizado_em": "2026-12"
+    },
+    {
+      "id": "integracao-timeout",
+      "titulo": "Integração com timeout: como investigar sem chutar",
+      "tema": [
+        "integracao",
+        "timeout",
+        "api",
+        "incidente",
+        "diagnostico",
+        "sustentacao",
+        "rede"
+      ],
+      "resumo": "Antes de acusar o sistema externo, meça em qual etapa o tempo vai embora: sua aplicação, a rede ou o outro lado. E confira se a retentativa já duplicou o registro.",
+      "texto": [
+        "Ordem que economiza tempo de incidente:",
+        "1. **Delimite**: desde quando, atinge todos os chamados ou só alguns, e qual operação (consulta, envio, consulta de status).",
+        "2. **Meça cada etapa**: horário de início e fim da chamada no log da sua aplicação, latência de rede até o mesmo destino e, se a chamada depende de banco, o tempo da consulta.",
+        "3. **Separe os três suspeitos**: aplicação (fila, pool de conexão, thread presa), rede (DNS, firewall, proxy) e destino (o outro sistema lento, fora do ar ou respondendo devagar para todos).",
+        "4. **Compare com o histórico**: o mesmo endpoint era rápido ontem? O que mudou no horário (deploy, volume, configuração, certificado)?",
+        "5. **Leia o erro com precisão**: `Read timed out` é o destino não responder no prazo; `connect timed out` é não conseguir abrir a conexão, o que aponta para rede, firewall ou DNS; `ConnectionPoolTimeout` é o seu pool esgotado, problema seu e não do fornecedor.",
+        "6. **Confira timeout e retentativa**: valor configurado, quantas tentativas, se existe espera entre elas e se a chamada usa chave de idempotência. Retentativa sem idempotência duplica cobrança, pedido e registro.",
+        "7. **Registre a evidência**: horário, endpoint, tempo medido, código de retorno, identificador de correlação e o que o outro lado vê no mesmo horário.",
+        "O que costuma ser, na prática: destino lento com retentativa ampliando a carga, pool pequeno para o volume, consulta pesada dentro do fluxo, lote grande em uma chamada só, certificado vencido ou proxy no caminho.",
+        "Quando escalar: com número. Latência medida, taxa de erro, janela de horário e requisição de exemplo. Chamado de fornecedor com \"está lento\" volta com \"está normal\".",
+        "Depois do incidente: ajustar timeout e retentativa com idempotência, dividir lote, monitorar latência por endpoint e deixar o procedimento escrito para o próximo plantão."
+      ],
+      "fontes": [],
+      "confirmar": [
+        "Timeout e política de retentativa são decisão do time e do fornecedor. Não mude em produção sem combinar.",
+        "Chave de idempotência depende do contrato da API. Confira na documentação do fornecedor antes de assumir que ela existe."
+      ],
+      "atualizado_em": "2026-12"
+    }
+  ]
+}
